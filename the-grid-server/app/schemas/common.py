@@ -23,6 +23,8 @@ class Page[T](BaseModel):
 
 
 class PageParams(BaseModel):
+    # Read this and every filter built on it with Annotated[X, Query()], not Depends():
+    # with Depends(), an error from a model_validator becomes a 500 instead of a 422.
     page: int = Field(1, ge=1)
     size: int = Field(20, ge=1, le=100)
 
