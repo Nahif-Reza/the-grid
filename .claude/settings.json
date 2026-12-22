@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(python --version)",
+      "PowerShell(node --version)",
+      "PowerShell(npm --version)",
+      "PowerShell(cd \"D:\\\\The Grids\\\\the-grid-nahif\\\\the-grid\"; $p=\"artifacts\\\\Schemas.md\"; \\(Get-Content $p -Raw -Encoding utf8\\).Replace\\('NotificationMarkOut','NotificationMarkReadRequest'\\) | Set-Content $p -Encoding utf8 -NoNewline; Select-String -Path $p -Pattern 'Read`|Read\\\\b|Response\\\\b|Public`|ListItem`|`UserRef`|`Message`|NotificationMark' -CaseSensitive | ForEach-Object { \"$\\($_.LineNumber\\): $\\($_.Line.Substring\\(0, [Math]::Min\\(150, $_.Line.Length\\)\\)\\)\" })",
+      "PowerShell(cd \"D:\\\\The Grids\\\\the-grid-nahif\\\\the-grid\"; $p=\\(Resolve-Path \"artifacts\\\\Schemas.md\"\\).Path; $b=[IO.File]::ReadAllBytes\\($p\\); if \\($b[0] -eq 0xEF\\) { [IO.File]::WriteAllBytes\\($p, $b[3..\\($b.Length-1\\)]\\); \"BOM removed\" } else { \"no BOM\" })",
+      "PowerShell(cd \"D:\\\\The Grids\\\\the-grid-nahif\\\\the-grid\\\\the-grid-server\"; .\\\\.venv\\\\Scripts\\\\python -c \"import app.schemas.semesters as s; print\\('semesters.py imports ok'\\)\"; Get-Content app\\\\schemas\\\\semesters.py; foreach \\($f in 'session','session_enrollment','session_material'\\) { \"##### $f\"; Select-String -Path \"app\\\\models\\\\$f.py\" -Pattern 'Mapped\\\\[|relationship\\\\\\(|back_populates|primaryjoin|viewonly|default=' | ForEach-Object { $_.Line.Trim\\(\\) } })",
+      "PowerShell(cd \"D:\\\\The Grids\\\\the-grid-nahif\\\\the-grid\\\\the-grid-server\"; foreach \\($f in 'contest','contest_standing'\\) { \"##### $f\"; Select-String -Path \"app\\\\models\\\\$f.py\" -Pattern 'Mapped\\\\[|CheckConstraint|UniqueConstraint|Index\\\\\\(|sqltext|\"[a-z_]+ \\(IS|=|<|>\\)|relationship\\\\\\(' | ForEach-Object { $_.Line.Trim\\(\\) } })",
+      "PowerShell(cd \"D:\\\\The Grids\\\\the-grid-nahif\\\\the-grid\\\\the-grid-server\"; Test-Path app\\\\schemas\\\\contests.py; Select-String -Path app\\\\schemas\\\\common.py -Pattern 'HttpUrlStr|Money' | ForEach-Object { $_.Line })",
+      "PowerShell(cd \"D:\\\\The Grids\\\\the-grid-nahif\\\\the-grid\\\\the-grid-server\"; foreach \\($f in 'registration_form','form_field','registration','registration_answer','payment'\\) { \"##### $f\"; Select-String -Path \"app\\\\models\\\\$f.py\" -Pattern '^\\\\s+\\\\w+: Mapped\\\\[|order_by|CheckConstraint' | ForEach-Object { $_.Line.Trim\\(\\) } })",
+      "PowerShell(cd \"D:\\\\The Grids\\\\the-grid-nahif\\\\the-grid\\\\the-grid-server\"; Select-String -Path app\\\\models\\\\payment.py -Pattern 'UniqueConstraint|Index\\\\\\(|unique|nullable=False' | ForEach-Object { $_.Line.Trim\\(\\) }; .\\\\.venv\\\\Scripts\\\\python -c \"import fastapi, multipart; print\\('fastapi', fastapi.__version__, '| python-multipart ok'\\)\")",
+      "PowerShell(cd \"D:\\\\The Grids\\\\the-grid-nahif\\\\the-grid\\\\the-grid-server\"; Select-String -Path app\\\\models\\\\seminar.py -Pattern '^\\\\s+\\\\w+: Mapped\\\\[' | ForEach-Object { $_.Line.Trim\\(\\) })",
+      "PowerShell(cd \"D:\\\\The Grids\\\\the-grid-nahif\\\\the-grid\\\\the-grid-server\"; foreach \\($f in 'monthly_ranking','ranking_entry'\\) { \"##### $f\"; Select-String -Path \"app\\\\models\\\\$f.py\" -Pattern '^\\\\s+\\\\w+: Mapped\\\\[|order_by|CheckConstraint' | ForEach-Object { $_.Line.Trim\\(\\) } })"
+    ]
+  }
+}
