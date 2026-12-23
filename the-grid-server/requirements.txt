@@ -3,3 +3,6 @@ sqlalchemy
 psycopg[binary]
 pydantic-settings
 alembic
+pyjwt
+google-auth
+requests

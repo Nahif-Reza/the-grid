@@ -27,7 +27,10 @@
       "Bash(./.venv/Scripts/alembic current *)",
       "Bash(PYTHONPATH=. ./.venv/Scripts/python \"C:/Users/MdNahifReza/AppData/Local/Temp/claude/s/455315754569/scratchpad/smoke.py\")",
       "Bash(./.venv/Scripts/alembic check *)",
-      "Bash(PYTHONPATH=. ./.venv/Scripts/python \"C:/Users/MdNahifReza/AppData/Local/Temp/claude/s/455315754569/scratchpad/schema_rows.py\")"
+      "Bash(PYTHONPATH=. ./.venv/Scripts/python \"C:/Users/MdNahifReza/AppData/Local/Temp/claude/s/455315754569/scratchpad/schema_rows.py\")",
+      "Bash(./.venv/Scripts/pip list *)",
+      "Bash(./.venv/Scripts/pip install *)",
+      "Bash(\"/d/The Grids/the-grid-nahif/the-grid/the-grid-server/.venv/Scripts/python\" test_auth.py)"
     ]
   }
 }

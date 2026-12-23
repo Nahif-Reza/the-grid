@@ -6,7 +6,11 @@ from sqlalchemy.orm import Session
 from app.config import settings
 from app.database.dependencies import get_db
 
+from app.routers import auth
+
+
 app = FastAPI(title="The Grid API")
+app.include_router(auth.router)
 
 app.add_middleware(
     CORSMiddleware,
