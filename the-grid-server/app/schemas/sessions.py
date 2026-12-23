@@ -3,7 +3,7 @@ from datetime import time as dt_time
 from pydantic import AliasPath, BaseModel, ConfigDict, Field, model_validator
 
 from app.models.enums import DayOfWeek, SessionEnrollmentStatus, SessionMaterialKind, SessionStatus, SessionType
-from app.schemas.common import UserRefOut
+from app.schemas.common import PageParams, UserRefOut
 
 
 class SessionCreate(BaseModel):
@@ -112,3 +112,13 @@ class SessionMaterialOut(BaseModel):
     created_by: UserRefOut = Field(validation_alias="created_by_user")
     created_at: datetime
     updated_at: datetime
+
+
+class SessionFilter(PageParams):
+    semester_id: int | None = None
+    type: SessionType | None = None
+    status: SessionStatus | None = None
+
+
+class EnrollmentFilter(PageParams):
+    status: SessionEnrollmentStatus | None = None

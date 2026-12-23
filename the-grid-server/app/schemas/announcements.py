@@ -2,7 +2,7 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.models.enums import AnnouncementKind, EmailItemType, EmailType, SystemEmailKind
-from app.schemas.common import UserRefOut
+from app.schemas.common import PageParams, UserRefOut
 
 
 class AnnouncementCreate(BaseModel):
@@ -56,3 +56,8 @@ class SentEmailOut(BaseModel):
 
 class SentEmailDetailOut(SentEmailOut):
     body: str
+
+
+class EmailFilter(PageParams):
+    item_type: EmailItemType | None = None
+    item_id: int | None = None

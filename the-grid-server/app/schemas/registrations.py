@@ -109,3 +109,7 @@ class RegistrationFilter(PageParams):
     student_id: str | None = Field(None, max_length=20)
     status: RegistrationStatus | None = None
     payment_status: RegistrationPaymentStatus | None = None
+
+
+class MyRegistrationFilter(PageParams):
+    item_type: RegistrationFormItemType | None = None

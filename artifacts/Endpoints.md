@@ -85,7 +85,8 @@ Every endpoint of the FastAPI server, grouped by module. The request and respons
 |---|---|---|---|---|---|
 | GET | `/semesters` | Signed in | | `Page[SemesterOut]` | Newest first |
 | GET | `/semesters/current` | Public | | `SemesterOut` | 404 if none is set |
-| POST | `/semesters` | M/A | `SemesterCreate` | `SemesterOut` (201) | Becomes current; the old one is unset in the same transaction. 409 for a duplicate. |
+| POST | `/semesters` | M/A | `SemesterCreate` | `SemesterOut` (201) | Becomes current; in the same transaction the old one is unset and its ACTIVE sessions are closed (`closed_by` stays empty). 409 for a duplicate. |
+| POST | `/semesters/{id}/set-current` | M/A | | `SemesterOut` | Goes back to an existing semester. Closes the other semester's sessions and, if this one hasn't ended, reopens its automatically closed sessions. Force-ended sessions stay closed. 409 if already current. |
 | PATCH | `/semesters/{id}` | M/A | `SemesterUpdate` | `SemesterOut` | End date only |
 
 ## 7. Sessions (`routers/sessions.py`)
@@ -99,7 +100,7 @@ Every endpoint of the FastAPI server, grouped by module. The request and respons
 | POST | `/sessions/{id}/close` | M/A | | `SessionOut` | Force-end. Automatic closing at semester end is a job. |
 | POST | `/sessions/{id}/enroll` | Student, not banned | | `SessionEnrollmentOut` (201) | Beginner → CONFIRMED, others → PENDING. 409 if closed or already enrolled. |
 | GET | `/sessions/{id}/enrollments` | M/A, Exec (scoped), Trainer (own), Ext Trainer | query: `status?`, `page`, `size` | `Page[SessionEnrollmentOut]` | Members list |
-| POST | `/enrollments/{id}/decide` | M/A, Exec (scoped) | `EnrollmentDecision` | `SessionEnrollmentOut` | Intermediate and Advanced only. Notifies the Student. |
+| POST | `/enrollments/{id}/decide` | M/A, Exec (scoped) | `EnrollmentDecision` | `SessionEnrollmentOut` | Intermediate and Advanced only. Can be called again to change the decision; 409 if nothing changes or the Student is banned. Notifies the Student. |
 | GET | `/me/enrollments` | Student | | `list[SessionEnrollmentOut]` | |
 | GET | `/sessions/{id}/materials` | Enrolled Student, M/A, Exec (scoped), Trainer (own), Ext Trainer | | `list[SessionMaterialOut]` | |
 | POST | `/sessions/{id}/materials` | Trainer (own), Exec (scoped), M/A | `SessionMaterialCreate` | `SessionMaterialOut` (201) | |
@@ -110,11 +111,11 @@ Every endpoint of the FastAPI server, grouped by module. The request and respons
 
 | Method | Path | Who | Request | Response | Notes |
 |---|---|---|---|---|---|
-| GET | `/contests` | Public | query: `category?`, `internal_type?`, `upcoming?`, `page`, `size` | `Page[ContestListItemOut]` | Published only, unless M/A. Session Specific contests only for that session's members and staff. |
+| GET | `/contests` | Public | query: `category?`, `internal_type?`, `upcoming?`, `page`, `size` | `Page[ContestListItemOut]` | Published only, unless M/A. Session Specific contests only for that session's members and staff. `upcoming=true` includes running contests, `false` gives finished ones. |
 | GET | `/contests/{id}` | Public | | `ContestOut` or `ContestAdminOut` | Admin view (with `password`) for M/A, Exec (scoped) and Trainer (own). Fills `registration_count` and `my_registration`. Needs an optional-user dependency. |
 | POST | `/contests` | M/A; Trainer (own) for SESSION_SPECIFIC | `ContestCreate` | `ContestAdminOut` (201) | Discriminated on `category`. Creates the registration form too. |
-| PATCH | `/contests/{id}` | M/A, Exec (scoped) | `InternalContestUpdate` or `ExternalContestUpdate` | `ContestAdminOut` | Merged and re-checked. Notifies registered Students. |
-| POST | `/contests/{id}/publish` | M/A, Exec (scoped) | | `ContestAdminOut` | Publishes the contest and locks its form (§6.8) |
+| PATCH | `/contests/{id}` | M/A, Exec (scoped) | `InternalContestUpdate` or `ExternalContestUpdate` | `ContestAdminOut` | Merged and re-checked. An unknown field, or one from the other category, is a 422. Notifies registered Students. |
+| POST | `/contests/{id}/publish` | M/A, Exec (scoped) | | `ContestAdminOut` | Publishes the contest and locks its form (§6.8). Internal only: an external contest is always public (409). |
 | POST | `/contests/{id}/payment-deadline` | M/A, Exec (scoped) | `PaymentDeadlineExtend` | `ContestAdminOut` | Must be later than the current deadline |
 | GET | `/contests/{id}/standings` | Public | | `list[ContestStandingOut]` | Unpaid Students left out. Syncing from the judge is a job. |
 
@@ -136,7 +137,7 @@ Every endpoint of the FastAPI server, grouped by module. The request and respons
 |---|---|---|---|---|---|
 | GET | `/{item}/{id}/form` | Public | | `RegistrationFormOut` | |
 | PUT | `/{item}/{id}/form` | M/A, Exec (scoped); Trainer (own) for its Session Specific contest | `RegistrationFormCreate` | `RegistrationFormOut` | Replaces all fields. 409 once published. |
-| POST | `/{item}/{id}/registrations` | Student, not banned | `RegistrationCreate` | `RegistrationOut` (201) | Checks deadline, duplicates, the judge handle and the answers. Free: confirmation notification. |
+| POST | `/{item}/{id}/registrations` | Student, not banned | `RegistrationCreate` | `RegistrationOut` (201) | 409 until the form is published. Checks deadline, duplicates, the judge handle and the answers. A cancelled Student can register again. Free: confirmation notification. |
 | GET | `/{item}/{id}/registrations` | M/A, Exec (scoped) | `RegistrationFilter` (query) | `Page[RegistrationAdminOut]` | Searchable by Student ID |
 | POST | `/registrations/{id}/cancel` | Owner | | `RegistrationOut` | 409 if paid, or after the start |
 | GET | `/me/registrations` | Student | query: `item_type?`, `page`, `size` | `Page[RegistrationOut]` | |
@@ -145,13 +146,13 @@ Every endpoint of the FastAPI server, grouped by module. The request and respons
 
 | Method | Path | Who | Request | Response | Notes |
 |---|---|---|---|---|---|
-| POST | `/registrations/{id}/pay` | Owner | | `PaymentInitOut` | Starts an SSLCommerz session. ONLINE or HYBRID only. 409 if already paid. |
+| POST | `/registrations/{id}/pay` | Owner | | `PaymentInitOut` | Starts an SSLCommerz session. ONLINE or HYBRID only. 409 if already paid. 502 if SSLCommerz doesn't respond, 503 if its keys aren't set. |
 | POST | `/payments/sslcommerz/ipn` | SSLCommerz | `SSLCommerzCallback` (form data) | 200 | The source of truth. Re-validates `val_id` with SSLCommerz; ignores repeats. |
-| POST | `/payments/sslcommerz/success` | SSLCommerz (browser redirect) | `SSLCommerzCallback` (form data) | Redirect to the client | Shows the result only. Never marks paid by itself. |
+| POST | `/payments/sslcommerz/success` | SSLCommerz (browser redirect) | `SSLCommerzCallback` (form data) | Redirect to the client | Shows the result only. Never marks paid by itself. The client page is `/payments/success`, `/payments/fail` or `/payments/cancel`, with `?transaction_id=`. |
 | POST | `/payments/sslcommerz/fail` | SSLCommerz (browser redirect) | `SSLCommerzCallback` (form data) | Redirect to the client | |
 | POST | `/payments/sslcommerz/cancel` | SSLCommerz (browser redirect) | `SSLCommerzCallback` (form data) | Redirect to the client | |
-| POST | `/registrations/{id}/payments/offline` | M/A, Exec (scoped) | | `PaymentOut` (201) | OFFLINE or HYBRID only. Amount from the contest. Notifies the Student. |
-| POST | `/payments/{id}/undo` | M/A, Exec (scoped) | | `PaymentOut` | Status UNDONE; the registration becomes unpaid |
+| POST | `/registrations/{id}/payments/offline` | M/A, Exec (scoped) | | `PaymentOut` (201) | OFFLINE or HYBRID only. 409 after the payment deadline. Amount from the contest. Notifies the Student. |
+| POST | `/payments/{id}/undo` | M/A, Exec (scoped) | | `PaymentOut` | Status UNDONE; the registration becomes unpaid, unless another payment still covers it |
 
 ## 12. Monthly ranking (`routers/rankings.py`)
 
@@ -179,14 +180,14 @@ Generated by a job on the first day of each month.
 | GET | `/bans` | M/A | query: `status?`, `student_id?`, `page`, `size` | `Page[BanOut]` | |
 | GET | `/bans/{id}` | M/A, the banned Student | | `BanOut` | |
 | GET | `/me/bans` | Student | | `list[BanOut]` | My own bans, history included |
-| POST | `/bans` | M/A | `BanCreate` | `BanOut` (201) | Students only. 409 if one is active. Pauses registrations and enrollments, notifies. |
-| POST | `/bans/{id}/lift` | M/A | | `BanOut` | LIFTED_EARLY. Notifies. Ending at `end_date` is a job. |
+| POST | `/bans` | M/A | `BanCreate` | `BanOut` (201) | Students only. Takes effect at once, so `start_date` can't be in the future. 409 if one is active. Pauses enrollments and the registrations for events that aren't over, notifies. |
+| POST | `/bans/{id}/lift` | M/A | | `BanOut` | LIFTED_EARLY. Resumes what was paused. Notifies. Ending at `end_date` is a job. |
 
 ## 15. AI features (`routers/ai.py`)
 
 | Method | Path | Who | Request | Response | Notes |
 |---|---|---|---|---|---|
-| POST | `/me/ai-requests` | Student, not banned | `AIRequestCreate` | `AIRequestOut` (201) | 429 after 2 a day. Needs a Codeforces handle. |
+| POST | `/me/ai-requests` | Student, not banned | `AIRequestCreate` | `AIRequestOut` (201) | 429 after 2 a day (Bangladesh time); a failed request doesn't count. 409 without a Codeforces handle or any solves. 502 if Codeforces or the AI fails, 503 if the AI key isn't set. |
 | GET | `/me/ai-requests` | Student | query: `page`, `size` | `Page[AIRequestOut]` | |
 | GET | `/me/ai-quota` | Student | | `AIQuotaOut` | |
 
@@ -205,7 +206,7 @@ Generated by a job on the first day of each month.
 |---|---|---|---|---|---|
 | GET | `/announcements` | Public | query: `page`, `size` | `Page[AnnouncementOut]` | GLOBAL_IN_APP only |
 | GET | `/announcements/{id}` | Public | | `AnnouncementOut` | GLOBAL_IN_APP, or staff of the item for the email kinds |
-| POST | `/announcements` | See notes | `AnnouncementCreate` | `AnnouncementOut` (201) | GLOBAL_IN_APP: M/A or permitted Executive. GLOBAL_EMAIL: M/A. ITEM_EMAIL: M/A or Exec (scoped). Parses @mentions; sends the emails. |
+| POST | `/announcements` | See notes | `AnnouncementCreate` | `AnnouncementOut` (201) | GLOBAL_IN_APP: M/A or permitted Executive. GLOBAL_EMAIL: M/A. ITEM_EMAIL: M/A or Exec (scoped). Parses @mentions. Emails are sent after the response and logged as they go out. 409 if there is nobody to send to, 502 if Gmail can't be reached, 503 if it isn't set up. |
 | GET | `/emails` | M/A | query: `item_type?`, `item_id?`, `page`, `size` | `Page[SentEmailOut]` | The email log |
 | GET | `/emails/{id}` | M/A | | `SentEmailDetailOut` | Includes the body |
 
@@ -214,16 +215,16 @@ Generated by a job on the first day of each month.
 | Method | Path | Who | Request | Response | Notes |
 |---|---|---|---|---|---|
 | GET | `/history` | Public | | `HistoryPageOut` | Club info, committee and entries in one call |
-| POST | `/history-entries` | M/A | `HistoryEntryCreate` | `HistoryEntryOut` (201) | Can move a finished external contest |
+| POST | `/history-entries` | M/A | `HistoryEntryCreate` | `HistoryEntryOut` (201) | Can move a finished external contest, which then leaves `GET /contests` |
 | PATCH | `/history-entries/{id}` | M/A | `HistoryEntryUpdate` | `HistoryEntryOut` | |
 | PUT | `/club-info` | M/A | `ClubInfoUpdate` | `ClubInfoOut` | Creates the row the first time |
-| POST | `/uploads` | Signed in | `UploadFile` (multipart) | `UploadOut` (201) | Images and PDFs; size limit checked on the server |
+| POST | `/uploads` | Signed in | `UploadFile` (multipart) | `UploadOut` (201) | JPG, PNG, GIF, WebP and PDF, up to 10 MB; 413 if larger, 415 for another type. Served from `GET /uploads/{name}` |
 
 ## 19. Audit log (`routers/audit.py`)
 
 | Method | Path | Who | Request | Response | Notes |
 |---|---|---|---|---|---|
-| GET | `/audit-logs` | M/A | `AuditLogFilter` (query) | `Page[AuditLogOut]` | Read-only. Written by the server on every change. |
+| GET | `/audit-logs` | M/A | `AuditLogFilter` (query) | `Page[AuditLogOut]` | Read-only. Written by the server on every change a signed-in user makes (`app/core/audit.py`). `entity_type` is the table's name. |
 
 ## 20. System
 

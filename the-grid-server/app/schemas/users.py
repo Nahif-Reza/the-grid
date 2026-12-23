@@ -3,6 +3,7 @@ from pydantic import AliasPath, BaseModel, ConfigDict, Field, field_validator
 
 from app.models.enums import Gender, Role, TrainerType
 from app.schemas.roles import ScopeOut
+from app.schemas.common import PageParams
 
 
 class UserPublicOut(BaseModel):
@@ -83,3 +84,10 @@ class MeUpdate(BaseModel):
     university_name: str | None = Field(None, max_length=200)
     codeforces_profile: str | None = Field(None, max_length=200)
     room_number: str | None = Field(None, max_length=50)
+
+
+class UserFilter(PageParams):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    q: str | None = Field(None, min_length=1, max_length=100)
+    role: Role | None = None

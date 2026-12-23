@@ -30,7 +30,11 @@
       "Bash(PYTHONPATH=. ./.venv/Scripts/python \"C:/Users/MdNahifReza/AppData/Local/Temp/claude/s/455315754569/scratchpad/schema_rows.py\")",
       "Bash(./.venv/Scripts/pip list *)",
       "Bash(./.venv/Scripts/pip install *)",
-      "Bash(\"/d/The Grids/the-grid-nahif/the-grid/the-grid-server/.venv/Scripts/python\" test_auth.py)"
+      "Bash(\"/d/The Grids/the-grid-nahif/the-grid/the-grid-server/.venv/Scripts/python\" test_auth.py)",
+      "Bash(\"/d/The Grids/the-grid-nahif/the-grid/the-grid-server/.venv/Scripts/python\" test_users.py)",
+      "Bash(/c/Users/MdNahifReza/pgsql/bin/pg_ctl.exe status *)",
+      "Bash(awk -F= '/^\\(GOOGLE_CLIENT_ID|JWT_SECRET\\)=/{print $1, \\(length\\($2\\)>0 ? \"has a value \\(\"length\\($2\\)\" chars\\)\" : \"EMPTY\"\\)}' .env)",
+      "PowerShell(Start-Process -FilePath \"C:\\\\Users\\\\MdNahifReza\\\\pgsql\\\\bin\\\\pg_ctl.exe\" -ArgumentList 'start','-D','C:\\\\Users\\\\MdNahifReza\\\\postgres-data','-l','C:\\\\Users\\\\MdNahifReza\\\\postgres-data\\\\server.log' -WindowStyle Hidden; Start-Sleep -Seconds 4; & \"C:\\\\Users\\\\MdNahifReza\\\\pgsql\\\\bin\\\\pg_ctl.exe\" status -D \"C:\\\\Users\\\\MdNahifReza\\\\postgres-data\" | Select-Object -First 1)"
     ]
   }
 }

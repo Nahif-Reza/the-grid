@@ -30,7 +30,7 @@ def _google_email(token: str) -> tuple[str, dict]:
 
 
 def _find_by_email(db: Session, email: str) -> User | None:
-    return db.scalar(select(User).where(func.lower(User,email) == email))
+    return db.scalar(select(User).where(func.lower(User.email) == email))
 
 
 def issue_tokens(db: Session, user_id: int) -> TokenOut:
@@ -40,7 +40,7 @@ def issue_tokens(db: Session, user_id: int) -> TokenOut:
     db.add(
         RefreshToken(
             user_id=user_id,
-            token=hash_token(refresh_token),
+            token_hash=hash_token(refresh_token),
             expires_at=datetime.now(timezone.utc) + timedelta(days=settings.refresh_token_days)
         )
     )
@@ -99,10 +99,10 @@ def refresh(db: Session, refresh_token: str) -> TokenOut:
     row = db.scalar(
         select(RefreshToken)
         .where(RefreshToken.token_hash == hash_token(refresh_token))
-        .with_for_update
+        .with_for_update()
     )
 
-    if row is None or row.revoked_at is not None or row.expires_at <= row:
+    if row is None or row.revoked_at is not None or row.expires_at <= now:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid or expired refresh token")
     row.revoked_at = now 
     return issue_tokens(db, row.user_id)

@@ -2,6 +2,7 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field 
 
 from app.models.enums import NotificationItemType, NotificationKind, NotificationReadState, NotificationType
+from app.schemas.common import PageParams
 
 
 class NotificationOut(BaseModel):
@@ -22,4 +23,8 @@ class NotificationMarkReadRequest(BaseModel):
 
 
 class UnreadCountOut(BaseModel):
-    count: int  
+    count: int
+
+
+class NotificationFilter(PageParams):
+    unread_only: bool = False

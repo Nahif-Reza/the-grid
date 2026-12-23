@@ -4,7 +4,7 @@ from typing import Annotated, Literal
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
 from app.models.enums import ContestCategory, ContestFeeType, ContestJudge, ContestPaymentMethod, InternalContestType
-from app.schemas.common import HttpUrlStr, Money, UserRefOut, AwareFutureDatetime
+from app.schemas.common import AwareFutureDatetime, HttpUrlStr, Money, PageParams, UserRefOut
 from app.schemas.registrations import RegistrationFormCreate, RegistrationOut
 
 
@@ -78,8 +78,10 @@ ContestCreate = Annotated[
 ]
 
 
+# The two update schemas share a route, so an unknown field is an error: ignoring it would hide
+# a field of the other category, or a bad value.
 class InternalContestUpdate(BaseModel):
-    model_config = ConfigDict(str_strip_whitespace=True)
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
 
     title: str = Field(None, min_length=1, max_length=200)
     description: str = Field(None, min_length=1)
@@ -100,7 +102,7 @@ class PaymentDeadlineExtend(BaseModel):
 
 
 class ExternalContestUpdate(BaseModel):
-    model_config = ConfigDict(str_strip_whitespace=True)
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
 
     title: str = Field(None, min_length=1, max_length=200)
     description: str = Field(None, min_length=1)
@@ -165,3 +167,9 @@ class ContestStandingOut(BaseModel):
     penalty: int
     details: list | dict | None 
     synced_at: datetime
+
+
+class ContestFilter(PageParams):
+    category: ContestCategory | None = None
+    internal_type: InternalContestType | None = None
+    upcoming: bool | None = None

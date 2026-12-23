@@ -5,6 +5,7 @@ from sqlalchemy import (
     DateTime,
     Enum as SQLAlchemyEnum,
     ForeignKey,
+    Index,
     Integer,
     Text,
 )
@@ -25,6 +26,11 @@ if TYPE_CHECKING:
 
 class Notification(Base):
     __tablename__ = "notifications"
+
+    __table_args__ = (
+        # The unread count runs on almost every page load.
+        Index("ix_notifications_recipient_read_state", "recipient_id", "read_state"),
+    )
 
     id: Mapped[int] = mapped_column(primary_key=True)
 

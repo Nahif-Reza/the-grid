@@ -6,3 +6,4 @@ alembic
 pyjwt
 google-auth
 requests
+pytest

@@ -2,7 +2,7 @@ from datetime import date, datetime
 from pydantic import AliasPath, BaseModel, ConfigDict, Field, FutureDate, model_validator
 
 from app.models.enums import BanStatus
-from app.schemas.common import UserRefOut
+from app.schemas.common import PageParams, UserRefOut
 
 
 class BanCreate(BaseModel):
@@ -16,6 +16,8 @@ class BanCreate(BaseModel):
 
     @model_validator(mode="after")
     def check_dates(self):
+        if self.start_date > date.today():  # a ban takes effect as soon as it is created
+            raise ValueError("Start Date can't be in the future")
         if self.end_date <= self.start_date:
             raise ValueError("End Date must be after start date")
         return self 
@@ -42,3 +44,8 @@ class BanOut(BaseModel):
     created_by: UserRefOut = Field(validation_alias="created_by_user")
     lifted_by: UserRefOut | None = Field(validation_alias="lifted_by_user")
     lifted_at: datetime | None
+
+
+class BanFilter(PageParams):
+    status: BanStatus | None = None
+    student_id: int | None = None

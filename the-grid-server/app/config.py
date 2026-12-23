@@ -13,5 +13,19 @@ class Settings(BaseSettings):
     refresh_token_days: int = 30
     default_profile_picture: str = "/images/default-avatar.png"
 
+    server_url: str = "http://localhost:8000"  # SSLCommerz calls back to this, so it must be public to test payments. Also in upload URLs
+    upload_dir: str = "uploads"
+    max_upload_mb: int = 10
+
+    sslcommerz_store_id: str = ""
+    sslcommerz_store_password: str = ""
+    sslcommerz_sandbox: bool = True
+
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-helium"
+
+    gmail_address: str = ""
+    gmail_app_password: str = ""  # from https://myaccount.google.com/apppasswords, not the account's password
+
 
 settings = Settings()

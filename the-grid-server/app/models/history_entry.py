@@ -77,4 +77,5 @@ class HistoryEntry(Base):
 
     images: Mapped[list["HistoryImage"]] = relationship(
         back_populates="history_entry",
+        order_by="HistoryImage.id",
     )

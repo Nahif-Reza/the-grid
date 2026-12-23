@@ -2,7 +2,7 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.schemas.common import AwareFutureDatetime, UserRefOut
+from app.schemas.common import AwareFutureDatetime, PageParams, UserRefOut
 from app.schemas.registrations import RegistrationFormCreate, RegistrationOut
 
 
@@ -46,4 +46,8 @@ class SeminarOut(SeminarListItemOut):
     created_at: datetime
     updated_at: datetime
     registration_count: int = 0                     
-    my_registration: RegistrationOut | None = None  
+    my_registration: RegistrationOut | None = None
+
+
+class SeminarFilter(PageParams):
+    upcoming: bool | None = None

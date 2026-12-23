@@ -3,7 +3,7 @@ from typing import Annotated, Literal
 from pydantic import AwareDatetime, BaseModel, ConfigDict, EmailStr, Field, model_validator
 
 from app.models.enums import Gender, Role, ScopeRole, ScopeTargetType, TrainerInvitationStatus, TrainerType
-from app.schemas.common import UserRefOut, AwareFutureDatetime 
+from app.schemas.common import AwareFutureDatetime, PageParams, UserRefOut
 
 
 class UserIdRequest(BaseModel):
@@ -107,3 +107,20 @@ class AnnouncementPermissionOut(BaseModel):
     granted_by: UserRefOut = Field(validation_alias="granted_by_user")
     granted_at: datetime
     revoked_at: datetime | None
+
+
+class UserRoleFilter(PageParams):
+    role: Role | None = None
+    user_id: int | None = None
+    active_only: bool = True
+
+
+class TrainerInvitationFilter(PageParams):
+    status: TrainerInvitationStatus | None = None
+
+
+class ScopeFilter(PageParams):
+    user_id: int | None = None
+    target_type: ScopeTargetType | None = None
+    target_id: int | None = None
+    active_only: bool = True

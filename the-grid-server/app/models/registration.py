@@ -79,6 +79,7 @@ class Registration(Base):
 
     answers: Mapped[list["RegistrationAnswer"]] = relationship(
         back_populates="registration",
+        order_by="RegistrationAnswer.field_id",
     )
 
     payments: Mapped[list["Payment"]] = relationship(
