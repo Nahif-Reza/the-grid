@@ -9,14 +9,23 @@ import MyProfile from './pages/account/MyProfile'
 import MyRegistrations from './pages/account/MyRegistrations'
 import Notifications from './pages/account/Notifications'
 import PaymentResult from './pages/account/PaymentResult'
+import AnnouncementForm from './pages/manage/AnnouncementForm'
+import AuditLog from './pages/manage/AuditLog'
+import Bans from './pages/manage/Bans'
+import ClubPages from './pages/manage/ClubPages'
 import ContestForm from './pages/manage/ContestForm'
+import Emails from './pages/manage/Emails'
 import EventRegistrations from './pages/manage/EventRegistrations'
 import FormBuilder from './pages/manage/FormBuilder'
 import Manage from './pages/manage/Manage'
+import People from './pages/manage/People'
+import Scopes from './pages/manage/Scopes'
+import Semesters from './pages/manage/Semesters'
 import SeminarForm from './pages/manage/SeminarForm'
 import SessionForm from './pages/manage/SessionForm'
 import SessionMaterials from './pages/manage/SessionMaterials'
 import SessionMembers from './pages/manage/SessionMembers'
+import Trainers from './pages/manage/Trainers'
 import Announcement from './pages/public/Announcement'
 import Announcements from './pages/public/Announcements'
 import Contest from './pages/public/Contest'
@@ -83,6 +92,16 @@ export default function App() {
         <Route path="/manage/seminars/:id/registrations" element={<EventRegistrations item="seminars" />} />
         <Route path="/manage/sessions/:id/members" element={<SessionMembers />} />
         <Route path="/manage/sessions/:id/materials" element={<SessionMaterials />} />
+        <Route path="/manage/semesters" element={<Semesters />} />
+        <Route path="/manage/announcements/new" element={<AnnouncementForm />} />
+        <Route path="/manage/emails" element={<Emails />} />
+        <Route path="/manage/emails/:id" element={<Emails />} />
+        <Route path="/manage/people" element={<People />} />
+        <Route path="/manage/trainers" element={<Trainers />} />
+        <Route path="/manage/scopes" element={<Scopes />} />
+        <Route path="/manage/bans" element={<Bans />} />
+        <Route path="/manage/club" element={<ClubPages />} />
+        <Route path="/manage/audit-log" element={<AuditLog />} />
 
         <Route path="*" element={<NotFound />} />
       </Route>

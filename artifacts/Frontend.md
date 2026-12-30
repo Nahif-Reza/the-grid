@@ -251,16 +251,16 @@ When one page repeats a long list of classes, put it in a `const` at the top of 
 | 33 | `SessionMembers` | `/manage/sessions/:id/members` | M/A, scoped, external Trainers | Members, and approve or reject | `GET /sessions/{id}/enrollments`, `POST /enrollments/{id}/decide` |
 | 34 | `SessionMaterials` | `/manage/sessions/:id/materials` | M/A, scoped | Add, edit or delete materials | `GET /sessions/{id}/materials`, `POST /sessions/{id}/materials`, `PATCH /materials/{id}`, `DELETE /materials/{id}`, `POST /uploads` |
 | 35 | `Semesters` | `/manage/semesters` | M/A | Create a semester, change the end date, go back to an old one | `GET /semesters`, `POST /semesters`, `PATCH /semesters/{id}`, `POST /semesters/{id}/set-current` |
-| 36 | `AnnouncementForm` | `/manage/announcements/new` | Can announce, scoped | Write one of the three kinds. `?item_type=&item_id=` fills in the item | `POST /announcements`, `POST /uploads` |
+| 36 | `AnnouncementForm` | `/manage/announcements/new` | Can announce, scoped | Write one of the three kinds. With `?item_type=&item_id=` it is an email about that item | `POST /announcements`, `GET /{item}/{id}`, `POST /uploads` |
 | 37 | `Emails` | `/manage/emails`, `/manage/emails/:id` | M/A | The email log, and one email with its text | `GET /emails`, `GET /emails/{id}` |
 | 38 | `People` | `/manage/people` | M/A | Search users. Roles and their history. Only Advisors can change the Manager, Executives and Advisors | `GET /users`, `GET /user-roles`, `POST /managers`, `POST /executives`, `POST /advisors`, `POST /advisors/new`, `POST /advisors/leave`, `POST /user-roles/{id}/remove` |
 | 39 | `Trainers` | `/manage/trainers` | M/A | Invite Trainers and follow the invitations | `POST /trainer-invitations`, `GET /trainer-invitations`, `GET /users` |
-| 40 | `Scopes` | `/manage/scopes` | M/A | Give Executives and Trainers their items, and Executives the announcement permission | `POST /scopes`, `GET /scopes`, `POST /scopes/{id}/remove`, `POST /announcement-permissions`, `GET /announcement-permissions`, `POST /announcement-permissions/{id}/revoke`, `GET /users`, `GET /contests`, `GET /seminars`, `GET /sessions` |
+| 40 | `Scopes` | `/manage/scopes` | M/A | Give Executives and Trainers their items, and Executives the announcement permission | `POST /scopes`, `GET /scopes`, `GET /{item}/{id}` for each name, `POST /scopes/{id}/remove`, `POST /announcement-permissions`, `GET /announcement-permissions`, `POST /announcement-permissions/{id}/revoke`, `GET /users`, `GET /contests`, `GET /seminars`, `GET /sessions` |
 | 41 | `Bans` | `/manage/bans` | M/A | Ban a Student, lift a ban, full history | `GET /bans`, `POST /bans`, `POST /bans/{id}/lift`, `GET /users`, `POST /uploads` |
-| 42 | `ClubPages` | `/manage/club` | M/A | Edit the Hall of Fame, the history entries and the club details | `GET /hall-of-fame`, `POST /hall-of-fame`, `PATCH /hall-of-fame/{id}`, `GET /history`, `POST /history-entries`, `PATCH /history-entries/{id}`, `PUT /club-info`, `GET /contests`, `POST /uploads` |
+| 42 | `ClubPages` | `/manage/club` | M/A | Edit the Hall of Fame, the history entries and the club details | `GET /hall-of-fame`, `POST /hall-of-fame`, `PATCH /hall-of-fame/{id}`, `GET /history`, `POST /history-entries`, `PATCH /history-entries/{id}`, `PUT /club-info`, `GET /contests`, `GET /contests/{id}`, `GET /users`, `POST /uploads` |
 | 43 | `AuditLog` | `/manage/audit-log` | M/A | Every change, with filters | `GET /audit-logs` |
 
-The Contest, Seminar and Session pages (7, 9 and 11) show staff the links to that item's manage pages.
+The Contest, Seminar and Session pages (7, 9 and 11) show staff the links to that item's manage pages, and Announcements (4) shows "New announcement" to those who can announce.
 
 Every page where a description is written also uses `GET /mentions/search`.
 

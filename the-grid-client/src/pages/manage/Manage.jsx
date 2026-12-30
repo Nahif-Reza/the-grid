@@ -10,6 +10,17 @@ const PAGES = {
   SESSION: { Edit: '', Members: '/members', Materials: '/materials' },
 }
 
+const CLUB = {
+  Semesters: 'semesters',
+  People: 'people',
+  Trainers: 'trainers',
+  'Items and permissions': 'scopes',
+  Bans: 'bans',
+  'Club pages': 'club',
+  Emails: 'emails',
+  'Audit log': 'audit-log',
+}
+
 export default function Manage() {
   const { me } = useOutletContext()
   const [items, setItems] = useState(null)
@@ -39,11 +50,12 @@ export default function Manage() {
       <title>Manage | The Grid</title>
       <h1>Manage</h1>
 
-      {(isManager || isTrainer) && (
+      {(isManager || isTrainer || me.has_announcement_permission) && (
         <section className="mb-8">
           <h2>Create</h2>
           <p className="flex flex-wrap gap-4">
-            <Link to="/manage/contests/new">{isManager ? 'New contest' : 'New contest for your session'}</Link>
+            {(isManager || me.has_announcement_permission) && <Link to="/manage/announcements/new">New announcement</Link>}
+            {(isManager || isTrainer) && <Link to="/manage/contests/new">{isManager ? 'New contest' : 'New contest for your session'}</Link>}
             {isManager && <Link to="/manage/seminars/new">New seminar</Link>}
             {isManager && <Link to="/manage/sessions/new">New session</Link>}
           </p>
@@ -55,6 +67,14 @@ export default function Manage() {
           <p>
             Open one of the <Link to="/contests">contests</Link>, <Link to="/seminars">seminars</Link> or{' '}
             <Link to="/sessions">sessions</Link>. The links to edit it are at the top of its page.
+          </p>
+        </section>
+      )}
+      {isManager && (
+        <section className="mb-8">
+          <h2>The club</h2>
+          <p className="flex flex-wrap gap-4">
+            {Object.entries(CLUB).map(([label, path]) => <Link key={path} to={`/manage/${path}`}>{label}</Link>)}
           </p>
         </section>
       )}
@@ -76,6 +96,9 @@ export default function Manage() {
                 {Object.entries(items[i].category === 'EXTERNAL' ? { Edit: '' } : PAGES[s.target_type]).map(([label, path]) => (
                   <Link key={label} to={`/manage/${PATHS[s.target_type]}/${s.target_id}${path}`}>{label}</Link>
                 ))}
+                {s.role === 'EXECUTIVE' && items[i].category !== 'EXTERNAL' && (
+                  <Link to={`/manage/announcements/new?item_type=${s.target_type}&item_id=${s.target_id}`}>Email</Link>
+                )}
               </p>
             </article>
           ))}

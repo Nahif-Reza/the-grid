@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { Link, useOutletContext, useSearchParams } from 'react-router'
 import { api } from '../../api'
 
 const card = 'rounded-md border border-line bg-surface p-4'
@@ -11,6 +11,8 @@ function formatTime(value) {
 }
 
 export default function Announcements() {
+  const { me } = useOutletContext()
+  const canPost = me?.has_announcement_permission || me?.roles.some((r) => r.role === 'MANAGER' || r.role === 'ADVISOR')
   const [params, setParams] = useSearchParams()
   const page = Number(params.get('page')) || 1
   const [data, setData] = useState(null)
@@ -38,7 +40,10 @@ export default function Announcements() {
   return (
     <>
       <title>Announcements | The Grid</title>
-      <h1>Announcements</h1>
+      <header className="mb-4 flex flex-wrap items-start justify-between gap-4">
+        <h1 className="mb-0">Announcements</h1>
+        {canPost && <Link className="primary" to="/manage/announcements/new">New announcement</Link>}
+      </header>
       {data.items.length === 0 && <p>No announcements yet.</p>}
       <div className="grid max-w-[680px] gap-4">
         {data.items.map((a) => (

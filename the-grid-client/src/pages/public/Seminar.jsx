@@ -68,6 +68,7 @@ export default function Seminar() {
           <Link to={`/manage/seminars/${id}`}>Edit or publish</Link>
           <Link to={`/manage/seminars/${id}/form`}>Questions</Link>
           <Link to={`/manage/seminars/${id}/registrations`}>Registrations</Link>
+          <Link to={`/manage/announcements/new?item_type=SEMINAR&item_id=${id}`}>Email</Link>
         </nav>
       )}
       <div className="max-w-[680px]">

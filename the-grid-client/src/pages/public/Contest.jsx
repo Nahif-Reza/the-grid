@@ -108,6 +108,7 @@ export default function Contest() {
           {canManage && <Link to={`/manage/contests/${id}`}>{data.is_published === false ? 'Edit or publish' : 'Edit'}</Link>}
           {internal && <Link to={`/manage/contests/${id}/form`}>Questions</Link>}
           {internal && canManage && <Link to={`/manage/contests/${id}/registrations`}>Registrations</Link>}
+          {internal && canManage && <Link to={`/manage/announcements/new?item_type=CONTEST&item_id=${id}`}>Email</Link>}
         </nav>
       )}
       <div className="max-w-[680px]">

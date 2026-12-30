@@ -77,6 +77,9 @@ export default function Session() {
   const canManage =
     me?.roles.some((r) => r.role === 'MANAGER' || r.role === 'ADVISOR') ||
     me?.active_scopes.some((s) => s.target_type === 'SESSION' && s.target_id === session.id)
+  const canEmail =
+    me?.roles.some((r) => r.role === 'MANAGER' || r.role === 'ADVISOR') ||
+    me?.active_scopes.some((s) => s.role === 'EXECUTIVE' && s.target_type === 'SESSION' && s.target_id === session.id)
   let blocked = ''
   if (session.status === 'CLOSED') blocked = 'This session is closed'
   else if (me?.is_banned) blocked = "You can't enroll while you are banned"
@@ -110,6 +113,7 @@ export default function Session() {
           {canManage && <Link to={`/manage/sessions/${id}`}>Edit</Link>}
           <Link to={`/manage/sessions/${id}/members`}>Members</Link>
           {canManage && <Link to={`/manage/sessions/${id}/materials`}>Manage materials</Link>}
+          {canEmail && <Link to={`/manage/announcements/new?item_type=SESSION&item_id=${id}`}>Email</Link>}
         </nav>
       )}
 
