@@ -96,6 +96,7 @@ def test_sessions(api, ids, new_session):
     api("POST", intermediate_url + "/enroll", 201, "s2")
 
     assert [x["id"] for x in api("GET", "/me/enrollments", 200, "s1")] == [pending["id"], confirmed["id"]]
+    assert all(x["session_name"] for x in api("GET", "/me/enrollments", 200, "s1"))
     api("GET", "/me/enrollments", 403, "tr")
 
     for w, k in (

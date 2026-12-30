@@ -128,6 +128,7 @@ class ContestListItemOut(BaseModel):
     contest_date: date | None
     fee_type: ContestFeeType | None
     host_university: str | None
+    is_published: bool | None  # None for external contests
 
 
 class ContestOut(ContestListItemOut):
@@ -141,7 +142,6 @@ class ContestOut(ContestListItemOut):
     offline_payment_date: date | None
     offline_payment_place: str | None
     payment_deadline: datetime | None
-    is_published: bool | None
     links: list[LinkItem] | None
     standings_link: str | None
     problemset_link: str | None

@@ -111,7 +111,7 @@ Every endpoint of the FastAPI server, grouped by module. The request and respons
 
 | Method | Path | Who | Request | Response | Notes |
 |---|---|---|---|---|---|
-| GET | `/contests` | Public | query: `category?`, `internal_type?`, `upcoming?`, `page`, `size` | `Page[ContestListItemOut]` | Published only, unless M/A. Session Specific contests only for that session's members and staff. `upcoming=true` includes running contests, `false` gives finished ones. |
+| GET | `/contests` | Public | query: `category?`, `internal_type?`, `upcoming?`, `page`, `size` | `Page[ContestListItemOut]` | Published only, unless M/A. Session Specific contests only for that session's members and staff. `upcoming=true` includes running contests and puts the soonest first, `false` gives finished ones. Otherwise newest first. |
 | GET | `/contests/{id}` | Public | | `ContestOut` or `ContestAdminOut` | Admin view (with `password`) for M/A, Exec (scoped) and Trainer (own). Fills `registration_count` and `my_registration`. Needs an optional-user dependency. |
 | POST | `/contests` | M/A; Trainer (own) for SESSION_SPECIFIC | `ContestCreate` | `ContestAdminOut` (201) | Discriminated on `category`. Creates the registration form too. |
 | PATCH | `/contests/{id}` | M/A, Exec (scoped) | `InternalContestUpdate` or `ExternalContestUpdate` | `ContestAdminOut` | Merged and re-checked. An unknown field, or one from the other category, is a 422. Notifies registered Students. |
@@ -123,7 +123,7 @@ Every endpoint of the FastAPI server, grouped by module. The request and respons
 
 | Method | Path | Who | Request | Response | Notes |
 |---|---|---|---|---|---|
-| GET | `/seminars` | Public | query: `upcoming?`, `page`, `size` | `Page[SeminarListItemOut]` | |
+| GET | `/seminars` | Public | query: `upcoming?`, `page`, `size` | `Page[SeminarListItemOut]` | `upcoming=true` puts the soonest first. Otherwise newest first. |
 | GET | `/seminars/{id}` | Public | | `SeminarOut` | Fills `registration_count` and `my_registration` |
 | POST | `/seminars` | M/A | `SeminarCreate` | `SeminarOut` (201) | Creates the registration form too |
 | PATCH | `/seminars/{id}` | M/A, Exec (scoped) | `SeminarUpdate` | `SeminarOut` | Notifies registered Students |

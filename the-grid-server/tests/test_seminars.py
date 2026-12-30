@@ -70,7 +70,7 @@ def test_seminars(api, ids, new_session):
 
     assert (
         titles() == ["B", "A", "Old"]
-        and titles("?upcoming=true") == ["B", "A"]
+        and titles("?upcoming=true") == ["A", "B"]
         and titles("?upcoming=false") == ["Old"]
         and titles("?size=2&page=2") == ["Old"]
     )

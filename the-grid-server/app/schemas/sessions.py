@@ -62,6 +62,7 @@ class SessionEnrollmentOut(BaseModel):
 
     id: int
     session_id: int
+    session_name: str = Field(validation_alias=AliasPath("session", "name"))
     student: UserRefOut
     student_id: str = Field(validation_alias=AliasPath("student", "student_profile", "student_id"))
     status: SessionEnrollmentStatus

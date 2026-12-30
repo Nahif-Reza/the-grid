@@ -119,12 +119,9 @@ def list_contests(db: Session, filters: ContestFilter, user: User | None) -> Pag
         stmt = stmt.where(not_over if filters.upcoming else not_(not_over))
 
     total = db.scalar(select(func.count()).select_from(stmt.subquery()))
+    order = (func.coalesce(func.date(Contest.start_time), Contest.contest_date), Contest.start_time, Contest.id)
     rows = db.scalars(
-        stmt.order_by(
-            func.coalesce(func.date(Contest.start_time), Contest.contest_date).desc(),
-            Contest.start_time.desc(),
-            Contest.id.desc(),
-        )
+        stmt.order_by(*(order if filters.upcoming else (column.desc() for column in order)))
         .offset(filters.offset)
         .limit(filters.size)
     ).all()

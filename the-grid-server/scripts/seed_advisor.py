@@ -1,8 +1,3 @@
-"""Create the first Advisor (requirements §2: seeded by the developer).
-
-Run from the-grid-server:
-    .\\.venv\\Scripts\\python -m scripts.seed_advisor advisor@iubat.edu "Dr Name" MALE
-"""
 import argparse
 
 from app.database.connection import SessionLocal

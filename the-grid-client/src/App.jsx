@@ -1,122 +1,69 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { Route, Routes } from 'react-router'
+import Layout from './layout/Layout'
+import AiCoach from './pages/account/AiCoach'
+import EventRegistration from './pages/account/EventRegistration'
+import MyBans from './pages/account/MyBans'
+import MyEnrollments from './pages/account/MyEnrollments'
+import MyInvitations from './pages/account/MyInvitations'
+import MyProfile from './pages/account/MyProfile'
+import MyRegistrations from './pages/account/MyRegistrations'
+import Notifications from './pages/account/Notifications'
+import PaymentResult from './pages/account/PaymentResult'
+import Announcement from './pages/public/Announcement'
+import Announcements from './pages/public/Announcements'
+import Contest from './pages/public/Contest'
+import Contests from './pages/public/Contests'
+import HallOfFame from './pages/public/HallOfFame'
+import HallOfShame from './pages/public/HallOfShame'
+import History from './pages/public/History'
+import Home from './pages/public/Home'
+import NotFound from './pages/public/NotFound'
+import Rankings from './pages/public/Rankings'
+import Register from './pages/public/Register'
+import Seminar from './pages/public/Seminar'
+import Seminars from './pages/public/Seminars'
+import Session from './pages/public/Session'
+import Sessions from './pages/public/Sessions'
+import SignIn from './pages/public/SignIn'
+import UserProfile from './pages/public/UserProfile'
 
-function App() {
-  const [count, setCount] = useState(0)
-
+export default function App() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/sign-in" element={<SignIn />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/announcements" element={<Announcements />} />
+        <Route path="/announcements/:id" element={<Announcement />} />
+        <Route path="/contests" element={<Contests />} />
+        <Route path="/contests/:id" element={<Contest />} />
+        <Route path="/seminars" element={<Seminars />} />
+        <Route path="/seminars/:id" element={<Seminar />} />
+        <Route path="/sessions" element={<Sessions />} />
+        <Route path="/sessions/:id" element={<Session />} />
+        <Route path="/rankings" element={<Rankings />} />
+        <Route path="/rankings/:year/:month" element={<Rankings />} />
+        <Route path="/hall-of-fame" element={<HallOfFame />} />
+        <Route path="/hall-of-shame" element={<HallOfShame />} />
+        <Route path="/history" element={<History />} />
+        <Route path="/users/:id" element={<UserProfile />} />
 
-      <div className="ticks"></div>
+        <Route path="/contests/:id/register" element={<EventRegistration item="contests" />} />
+        <Route path="/seminars/:id/register" element={<EventRegistration item="seminars" />} />
+        <Route path="/payments/success" element={<PaymentResult result="success" />} />
+        <Route path="/payments/fail" element={<PaymentResult result="fail" />} />
+        <Route path="/payments/cancel" element={<PaymentResult result="cancel" />} />
+        <Route path="/me" element={<MyProfile />} />
+        <Route path="/me/registrations" element={<MyRegistrations />} />
+        <Route path="/me/enrollments" element={<MyEnrollments />} />
+        <Route path="/me/notifications" element={<Notifications />} />
+        <Route path="/me/trainer-invitations" element={<MyInvitations />} />
+        <Route path="/me/bans" element={<MyBans />} />
+        <Route path="/me/ai" element={<AiCoach />} />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
   )
 }
-
-export default App

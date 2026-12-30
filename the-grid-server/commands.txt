@@ -1,0 +1,3 @@
+DATABASE_START = "C:\Users\MdNahifReza\pgsql\bin\pg_ctl.exe -D C:\Users\MdNahifReza\postgres-data -l C:\Users\MdNahifReza\postgres-data\server.log start"
+
+DATABASE_STOP = "C:\Users\MdNahifReza\pgsql\bin\pg_ctl.exe -D C:\Users\MdNahifReza\postgres-data -l C:\Users\MdNahifReza\postgres-data\server.log stop"

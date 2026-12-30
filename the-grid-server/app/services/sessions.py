@@ -202,6 +202,7 @@ def list_enrollments(
         stmt.options(
             selectinload(SessionEnrollment.student).selectinload(User.student_profile),
             selectinload(SessionEnrollment.decided_by_user),
+            selectinload(SessionEnrollment.session),
         )
         .order_by(SessionEnrollment.enrolled_at, SessionEnrollment.id)
         .offset(filters.offset)
@@ -214,7 +215,7 @@ def list_my_enrollments(db: Session, student: User) -> list[SessionEnrollment]:
     return db.scalars(
         select(SessionEnrollment)
         .where(SessionEnrollment.student_id == student.id)
-        .options(selectinload(SessionEnrollment.decided_by_user))
+        .options(selectinload(SessionEnrollment.decided_by_user), selectinload(SessionEnrollment.session))
         .order_by(SessionEnrollment.enrolled_at.desc(), SessionEnrollment.id.desc())
     ).all()
 

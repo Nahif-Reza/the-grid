@@ -21,7 +21,10 @@ class InvalidToken(Exception):
 
 def verify_google_token(token: str) -> dict:
     try:
-        claims = google_id_token.verify_oauth2_token(token, _google_request, settings.google_client_id)
+        # A computer's clock is often a few seconds behind, and a new token would then look like it is from the future.
+        claims = google_id_token.verify_oauth2_token(
+            token, _google_request, settings.google_client_id, clock_skew_in_seconds=10,
+        )
     except ValueError as e:
         raise InvalidToken(str(e)) from e 
 

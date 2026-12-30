@@ -52,8 +52,10 @@ def list_seminars(db: Session, filters: SeminarFilter) -> Page[SeminarListItemOu
         stmt = stmt.where(Seminar.start_time > now if filters.upcoming else Seminar.start_time <= now)
 
     total = db.scalar(select(func.count()).select_from(stmt.subquery()))
+    order = (Seminar.start_time, Seminar.id)
     rows = db.scalars(
-        stmt.order_by(Seminar.start_time.desc(), Seminar.id.desc()).offset(filters.offset).limit(filters.size)
+        stmt.order_by(*(order if filters.upcoming else (column.desc() for column in order)))
+        .offset(filters.offset).limit(filters.size)
     ).all()
     return Page[SeminarListItemOut](items=rows, total=total, page=filters.page, size=filters.size)
 

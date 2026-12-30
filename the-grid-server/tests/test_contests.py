@@ -121,7 +121,7 @@ def test_contests(api, ids, new_session, client):
     assert titles("ext") == titles("s1")
     assert titles("s2") == titles(None)
 
-    assert titles(None, "?upcoming=true") == ["X", "Paid", "Pub"]
+    assert titles(None, "?upcoming=true") == ["Pub", "Paid", "X"]
     assert titles(None, "?upcoming=false") == ["Old"]
     assert titles(None, "?category=EXTERNAL&size=1&page=2") == ["Old"]
     assert titles("s1", "?internal_type=SESSION_SPECIFIC") == ["Sess"]
