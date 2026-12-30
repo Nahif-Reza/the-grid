@@ -48,7 +48,7 @@ export default function Announcements() {
       <div className="grid max-w-[680px] gap-4">
         {data.items.map((a) => (
           <article key={a.id} className={card}>
-            {a.cover_photo && <img src={a.cover_photo} alt="" className="mb-4 aspect-video w-full rounded-md object-cover" />}
+            <img src={a.cover_photo || '/images/default-announcement.svg'} alt="" className="mb-4 aspect-video w-full rounded-md object-cover" />
             <h2 className="mb-1"><Link to={`/announcements/${a.id}`}>{a.title}</Link></h2>
             <p className={hint}>{formatTime(a.created_at)}, by {a.created_by.name}</p>
           </article>

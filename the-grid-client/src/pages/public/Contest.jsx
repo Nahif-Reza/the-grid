@@ -105,10 +105,10 @@ export default function Contest() {
       </header>
       {(canManage || trainsIt) && (
         <nav className="mb-4 flex flex-wrap gap-4" aria-label="Manage this contest">
-          {canManage && <Link to={`/manage/contests/${id}`}>{data.is_published === false ? 'Edit or publish' : 'Edit'}</Link>}
-          {internal && <Link to={`/manage/contests/${id}/form`}>Questions</Link>}
-          {internal && canManage && <Link to={`/manage/contests/${id}/registrations`}>Registrations</Link>}
-          {internal && canManage && <Link to={`/manage/announcements/new?item_type=CONTEST&item_id=${id}`}>Email</Link>}
+          {canManage && <Link className="button" to={`/manage/contests/${id}`}>{data.is_published === false ? 'Edit or publish' : 'Edit'}</Link>}
+          {internal && <Link className="button" to={`/manage/contests/${id}/form`}>Questions</Link>}
+          {internal && canManage && <Link className="button" to={`/manage/contests/${id}/registrations`}>Registrations</Link>}
+          {internal && canManage && <Link className="button" to={`/manage/announcements/new?item_type=CONTEST&item_id=${id}`}>Email</Link>}
         </nav>
       )}
       <div className="max-w-[680px]">
@@ -119,11 +119,11 @@ export default function Contest() {
               {data.my_registration.payment_status === 'UNPAID' && " You haven't paid yet."}
               {data.my_registration.payment_status === 'PAID' && ' Your payment is received.'}
             </strong>{' '}
-            <Link to="/me/registrations">My registrations</Link>
+            <Link className="button" to="/me/registrations">My registrations</Link>
           </p>
         )}
         {registered === 'PAUSED' && <p><strong>Your registration is paused because of a ban.</strong></p>}
-        {data.cover_photo && <img src={data.cover_photo} alt="" className="mb-4 max-h-80 w-full rounded-md object-cover" />}
+        <img src={data.cover_photo || '/images/default-contest.svg'} alt="" className="mb-4 max-h-80 w-full rounded-md object-cover" />
         <dl className={facts}>
           {internal ? (
             <>
@@ -205,7 +205,7 @@ export default function Contest() {
           )}
         </section>
       )}
-      <Link to="/contests">All contests</Link>
+      <Link className="button" to="/contests">All contests</Link>
     </article>
   )
 }

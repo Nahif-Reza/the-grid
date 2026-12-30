@@ -54,10 +54,10 @@ export default function Manage() {
         <section className="mb-8">
           <h2>Create</h2>
           <p className="flex flex-wrap gap-4">
-            {(isManager || me.has_announcement_permission) && <Link to="/manage/announcements/new">New announcement</Link>}
-            {(isManager || isTrainer) && <Link to="/manage/contests/new">{isManager ? 'New contest' : 'New contest for your session'}</Link>}
-            {isManager && <Link to="/manage/seminars/new">New seminar</Link>}
-            {isManager && <Link to="/manage/sessions/new">New session</Link>}
+            {(isManager || me.has_announcement_permission) && <Link className="button" to="/manage/announcements/new">New announcement</Link>}
+            {(isManager || isTrainer) && <Link className="button" to="/manage/contests/new">{isManager ? 'New contest' : 'New contest for your session'}</Link>}
+            {isManager && <Link className="button" to="/manage/seminars/new">New seminar</Link>}
+            {isManager && <Link className="button" to="/manage/sessions/new">New session</Link>}
           </p>
         </section>
       )}
@@ -66,7 +66,7 @@ export default function Manage() {
           <h2>Edit</h2>
           <p>
             Open one of the <Link to="/contests">contests</Link>, <Link to="/seminars">seminars</Link> or{' '}
-            <Link to="/sessions">sessions</Link>. The links to edit it are at the top of its page.
+            <Link to="/sessions">sessions</Link>. The buttons to edit it are at the top of its page.
           </p>
         </section>
       )}
@@ -74,7 +74,7 @@ export default function Manage() {
         <section className="mb-8">
           <h2>The club</h2>
           <p className="flex flex-wrap gap-4">
-            {Object.entries(CLUB).map(([label, path]) => <Link key={path} to={`/manage/${path}`}>{label}</Link>)}
+            {Object.entries(CLUB).map(([label, path]) => <Link className="button" key={path} to={`/manage/${path}`}>{label}</Link>)}
           </p>
         </section>
       )}
@@ -94,10 +94,10 @@ export default function Manage() {
               </h3>
               <p className="mb-0 flex flex-wrap gap-4">
                 {Object.entries(items[i].category === 'EXTERNAL' ? { Edit: '' } : PAGES[s.target_type]).map(([label, path]) => (
-                  <Link key={label} to={`/manage/${PATHS[s.target_type]}/${s.target_id}${path}`}>{label}</Link>
+                  <Link className="button" key={label} to={`/manage/${PATHS[s.target_type]}/${s.target_id}${path}`}>{label}</Link>
                 ))}
                 {s.role === 'EXECUTIVE' && items[i].category !== 'EXTERNAL' && (
-                  <Link to={`/manage/announcements/new?item_type=${s.target_type}&item_id=${s.target_id}`}>Email</Link>
+                  <Link className="button" to={`/manage/announcements/new?item_type=${s.target_type}&item_id=${s.target_id}`}>Email</Link>
                 )}
               </p>
             </article>

@@ -117,8 +117,8 @@ export default function AnnouncementForm() {
         <h1>{heading}</h1>
         <p role="status">The email is being sent to {recipients}. With many people this takes a few minutes.</p>
         <p className="flex flex-wrap gap-4">
-          {isManager && <Link to="/manage/emails">See the emails that went out</Link>}
-          {itemType ? <Link to={itemPath}>See {itemName}</Link> : <Link to="/manage">Manage</Link>}
+          {isManager && <Link className="button" to="/manage/emails">See the emails that went out</Link>}
+          {itemType ? <Link className="button" to={itemPath}>See {itemName}</Link> : <Link className="button" to="/manage">Manage</Link>}
         </p>
       </div>
     )

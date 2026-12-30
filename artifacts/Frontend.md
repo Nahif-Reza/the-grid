@@ -146,7 +146,7 @@ Anything that must look the same on every page:
 
 - the colors above and the font
 - plain elements: `body`, headings, links, `button`, `input`, `select`, `textarea`, `label`, `table`, and the focus outline
-- these classes, which any page can use: `primary`, `yes` and `no` for buttons, `status` for the small label, `error` for an error message
+- these classes, which any page can use: `primary`, `yes` and `no` for buttons, `button` for a link that looks like a plain button, `status` for the small label, `error` for an error message
 
 A plain `<button>` is the secondary button, and `<button className="primary">` is the main one. Tailwind classes in a page are for arranging it (columns, spacing, sizes) and for its cards. They never restyle a button or an input.
 
@@ -170,7 +170,8 @@ When one page repeats a long list of classes, put it in a `const` at the top of 
 | Yes | Green, white text | Agreeing: Approve, Accept, Mark as paid |
 | No | Red, white text | Refusing or taking away: Reject, Decline, Remove, Ban, Force-end |
 | Secondary | White, grey border | Everything else: Edit, Cancel, filters |
-| Text | Underlined link | Going to another page. If that is the main action (Register), use `<Link className="primary">` |
+| Link as a button | Same as Secondary | Going to another page: Edit, Questions, "All contests". Use `<Link className="button">`, or `className="primary"` if it is the main action (Register) |
+| Text link | Underlined | Only a name or a title, or words inside a sentence |
 
 - **On a list or detail page:** the main action is at the top right, beside the title.
 - **In a form:** under the last field, lined up with the left edge of the fields. The primary button is first, then Cancel.
@@ -206,7 +207,7 @@ When one page repeats a long list of classes, put it in a `const` at the top of 
 
 | # | Page | Route | Shows and does | Endpoints |
 |---|---|---|---|---|
-| 1 | `Home` | `/` | Latest announcements, upcoming contests and seminars | `GET /announcements`, `GET /contests`, `GET /seminars` |
+| 1 | `Home` | `/` | A welcome, links to what the club offers, upcoming contests and seminars, latest announcements | `GET /announcements`, `GET /contests`, `GET /seminars` |
 | 2 | `SignIn` | `/sign-in` | The Google button. An unknown email (404) goes on to Register with the Google token | `POST /auth/google` |
 | 3 | `Register` | `/register` | Student sign-up form. The Google token comes from Sign in through the router's state. Opened without one, it goes to Sign in | `POST /auth/register` |
 | 4 | `Announcements` | `/announcements` | List, newest first | `GET /announcements` |

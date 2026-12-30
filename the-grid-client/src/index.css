@@ -83,7 +83,7 @@
   }
 
   ::file-selector-button {
-    @apply mr-4 cursor-pointer underline;
+    @apply mr-4 cursor-pointer rounded-md border border-solid border-control bg-surface px-4 py-1 hover:bg-hover;
   }
 
   textarea {
@@ -121,6 +121,12 @@
   a.primary {
     @apply inline-flex min-h-10 items-center rounded-md bg-primary px-4 py-2 text-surface no-underline;
     @apply hover:bg-primary-hover hover:text-surface;
+  }
+
+  /* A link that looks like a plain button */
+  a.button {
+    @apply inline-flex min-h-10 items-center rounded-md border border-control bg-surface px-4 py-2 wrap-anywhere no-underline;
+    @apply hover:bg-hover hover:text-ink;
   }
 
   .yes:enabled {

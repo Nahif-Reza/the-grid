@@ -76,7 +76,7 @@ export default function SessionMembers() {
     <>
       <title>{`Members of ${session.name} | The Grid`}</title>
       <h1>Members of {session.name}</h1>
-      <p><Link to={`/sessions/${id}`}>See {session.name}</Link></p>
+      <p><Link className="button" to={`/sessions/${id}`}>See {session.name}</Link></p>
       <div className="mb-4 max-w-[300px]">
         <label htmlFor="status">Status</label>
         <select id="status" value={status} onChange={(e) => setFilter('status', e.target.value)}>

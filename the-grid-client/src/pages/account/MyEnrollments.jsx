@@ -38,7 +38,7 @@ export default function MyEnrollments() {
     <div className="max-w-[680px]">
       <title>My sessions | The Grid</title>
       <h1>My sessions</h1>
-      {data.length === 0 && <p>You haven't enrolled in a session yet. <Link to="/sessions">See the sessions</Link></p>}
+      {data.length === 0 && <p>You haven't enrolled in a session yet. <Link className="button" to="/sessions">See the sessions</Link></p>}
       {data.map((e) => (
         <article key={e.id} className={card}>
           <h2 className="mb-1"><Link to={`/sessions/${e.session_id}`}>{e.session_name}</Link></h2>

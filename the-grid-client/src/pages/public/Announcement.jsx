@@ -34,9 +34,9 @@ export default function Announcement() {
       <title>{`${data.title} | The Grid`}</title>
       <h1 className="mb-1">{data.title}</h1>
       <p className="text-sm text-muted">{formatTime(data.created_at)}, by {data.created_by.name}</p>
-      {data.cover_photo && <img src={data.cover_photo} alt="" className="mb-4 max-h-80 w-full rounded-md object-cover" />}
+      <img src={data.cover_photo || '/images/default-announcement.svg'} alt="" className="mb-4 max-h-80 w-full rounded-md object-cover" />
       <Markdown>{withMentions(data.description)}</Markdown>
-      <Link to="/announcements">All announcements</Link>
+      <Link className="button" to="/announcements">All announcements</Link>
     </article>
   )
 }

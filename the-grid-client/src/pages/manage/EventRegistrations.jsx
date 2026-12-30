@@ -83,8 +83,8 @@ export default function EventRegistrations({ item }) {
       <title>{`Registrations of ${event.title} | The Grid`}</title>
       <h1>Registrations of {event.title}</h1>
       <p className="flex flex-wrap gap-4">
-        <Link to={`/${item}/${id}`}>See {event.title}</Link>
-        <Link to={`/manage/${item}/${id}`}>Edit</Link>
+        <Link className="button" to={`/${item}/${id}`}>See {event.title}</Link>
+        <Link className="button" to={`/manage/${item}/${id}`}>Edit</Link>
       </p>
       <div className="mb-4 grid items-end gap-4 sm:grid-cols-3">
         <form className="flex items-end gap-2" onSubmit={(e) => { e.preventDefault(); setFilter('student_id', e.currentTarget.elements.student_id.value.trim()) }}>

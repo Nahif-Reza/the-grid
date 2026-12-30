@@ -155,9 +155,9 @@ export default function SessionForm() {
       {id ? (
         <p className="flex flex-wrap items-center gap-4">
           {session.status === 'CLOSED' && <span className="status">Closed</span>}
-          <Link to={`/sessions/${id}`}>See the session</Link>
-          <Link to={`/manage/sessions/${id}/members`}>Members</Link>
-          <Link to={`/manage/sessions/${id}/materials`}>Materials</Link>
+          <Link className="button" to={`/sessions/${id}`}>See the session</Link>
+          <Link className="button" to={`/manage/sessions/${id}/members`}>Members</Link>
+          <Link className="button" to={`/manage/sessions/${id}/materials`}>Materials</Link>
         </p>
       ) : (
         <p>The session is added to the current semester, and Students can enroll right away.</p>

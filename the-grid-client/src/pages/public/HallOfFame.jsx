@@ -40,7 +40,7 @@ export default function HallOfFame() {
               <h2 className="mb-1">
                 {person.user_id ? <Link to={`/users/${person.user_id}`}>{person.name}</Link> : person.name}
               </h2>
-              <p><a href={person.codeforces_profile} target="_blank" rel="noreferrer">Codeforces profile</a></p>
+              <p><a className="button" href={person.codeforces_profile} target="_blank" rel="noreferrer">Codeforces profile</a></p>
               <Markdown>{withMentions(person.description)}</Markdown>
             </div>
           </article>

@@ -213,9 +213,9 @@ export default function ContestForm() {
         <p className="flex flex-wrap items-center gap-4">
           <span className="status">{internal ? TYPES[type] : 'External'}</span>
           {contest.is_published === false && <span className="status">Draft</span>}
-          <Link to={`/contests/${id}`}>See the contest</Link>
-          {internal && <Link to={`/manage/contests/${id}/form`}>Questions</Link>}
-          {internal && <Link to={`/manage/contests/${id}/registrations`}>Registrations</Link>}
+          <Link className="button" to={`/contests/${id}`}>See the contest</Link>
+          {internal && <Link className="button" to={`/manage/contests/${id}/form`}>Questions</Link>}
+          {internal && <Link className="button" to={`/manage/contests/${id}/registrations`}>Registrations</Link>}
         </p>
       )}
       {!id && !isManager && <p>A contest for your session. The Manager or an Advisor publishes it.</p>}

@@ -94,7 +94,7 @@ export default function Contests() {
           <div className={grid}>
             {data.items.map((c) => (
               <article key={c.id} className={card}>
-                {c.cover_photo && <img src={c.cover_photo} alt="" className="mb-4 aspect-video w-full rounded-md object-cover" />}
+                <img src={c.cover_photo || '/images/default-contest.svg'} alt="" className="mb-4 aspect-video w-full rounded-md object-cover" />
                 <h2 className="mb-1"><Link to={`/contests/${c.id}`}>{c.title}</Link></h2>
                 <p className={hint}>{c.start_time ? formatTime(c.start_time) : formatDate(c.contest_date)}</p>
                 {c.host_university && <p className={hint}>Hosted by {c.host_university}</p>}

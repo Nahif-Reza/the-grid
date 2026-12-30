@@ -162,9 +162,9 @@ export default function SeminarForm() {
       {id ? (
         <p className="flex flex-wrap items-center gap-4">
           {!published && <span className="status">Registration not open</span>}
-          <Link to={`/seminars/${id}`}>See the seminar</Link>
-          <Link to={`/manage/seminars/${id}/form`}>Questions</Link>
-          <Link to={`/manage/seminars/${id}/registrations`}>Registrations</Link>
+          <Link className="button" to={`/seminars/${id}`}>See the seminar</Link>
+          <Link className="button" to={`/manage/seminars/${id}/form`}>Questions</Link>
+          <Link className="button" to={`/manage/seminars/${id}/registrations`}>Registrations</Link>
         </p>
       ) : (
         <p>Everyone can see the seminar as soon as you create it. Registration opens when you publish it.</p>

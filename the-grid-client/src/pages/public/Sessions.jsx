@@ -68,7 +68,7 @@ export default function Sessions() {
             <div className={grid}>
               {items.map((s) => (
                 <article key={s.id} className={card}>
-                  {s.cover_photo && <img src={s.cover_photo} alt="" className="mb-4 aspect-video w-full rounded-md object-cover" />}
+                  <img src={s.cover_photo || '/images/default-session.svg'} alt="" className="mb-4 aspect-video w-full rounded-md object-cover" />
                   <h3 className="mb-1"><Link to={`/sessions/${s.id}`}>{s.name}</Link></h3>
                   <p className={hint}>{formatWeekly(s.day_of_week, s.time)}</p>
                   <p className={hint}>Room {s.room}</p>

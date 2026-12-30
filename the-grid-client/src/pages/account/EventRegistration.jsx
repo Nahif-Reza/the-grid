@@ -60,9 +60,9 @@ export default function EventRegistration({ item }) {
   const handle = HANDLES[event.judge]
   let blocked = ''
   if (event.my_registration && event.my_registration.status !== 'CANCELLED') {
-    blocked = <>You are already registered. <Link to="/me/registrations">My registrations</Link></>
+    blocked = <>You are already registered. <Link className="button" to="/me/registrations">My registrations</Link></>
   } else if (!me.student_profile) blocked = 'Only Students can register.'
-  else if (me.is_banned) blocked = <>You can't register while you are banned. <Link to="/me/bans">My bans</Link></>
+  else if (me.is_banned) blocked = <>You can't register while you are banned. <Link className="button" to="/me/bans">My bans</Link></>
   else if (!form.is_published) blocked = "Registration isn't open yet."
   else if (new Date(deadline) <= now) blocked = `Registration closed on ${formatTime(deadline)}.`
   else if (handle && !me.student_profile[handle.field]) {
@@ -113,7 +113,7 @@ export default function EventRegistration({ item }) {
           </div>
         </form>
       )}
-      <Link to={`/${item}/${id}`}>Back to {event.title}</Link>
+      <Link className="button" to={`/${item}/${id}`}>Back to {event.title}</Link>
     </div>
   )
 }

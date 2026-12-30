@@ -51,7 +51,7 @@ export default function Register() {
       <h1>Create your account</h1>
       <p>
         For Students. You are registering as <strong>{google.email}</strong>, and this email can't be changed later.{' '}
-        <Link to="/sign-in">Use another account</Link>
+        <Link className="button" to="/sign-in">Use another account</Link>
       </p>
 
       <form className="grid gap-4" onSubmit={handleSubmit}>
@@ -96,7 +96,7 @@ export default function Register() {
 
         {error && (
           <p className="error mb-0" role="alert">
-            {error.message} {error.status === 401 && <Link to="/sign-in">Sign in with Google again</Link>}
+            {error.message} {error.status === 401 && <Link className="button" to="/sign-in">Sign in with Google again</Link>}
           </p>
         )}
         <div>

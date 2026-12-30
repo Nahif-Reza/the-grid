@@ -51,7 +51,7 @@ export default function MyBans() {
           <Markdown>{withMentions(ban.reason)}</Markdown>
           {ban.evidence &&
             (/^https?:\/\//.test(ban.evidence) ? (
-              <a href={ban.evidence} target="_blank" rel="noreferrer">See the evidence</a>
+              <a className="button" href={ban.evidence} target="_blank" rel="noreferrer">See the evidence</a>
             ) : (
               <p className="mb-0">Evidence: {ban.evidence}</p>
             ))}

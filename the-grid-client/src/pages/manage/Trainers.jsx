@@ -110,8 +110,8 @@ export default function Trainers() {
         {!adding && <button type="button" className="primary" onClick={() => openForm(true)}>Invite a Trainer</button>}
       </header>
       <p className="flex flex-wrap gap-4">
-        <Link to="/manage/people?role=TRAINER">See the Trainers</Link>
-        <Link to="/manage/scopes">Give a Trainer a session</Link>
+        <Link className="button" to="/manage/people?role=TRAINER">See the Trainers</Link>
+        <Link className="button" to="/manage/scopes">Give a Trainer a session</Link>
       </p>
 
       {adding && (

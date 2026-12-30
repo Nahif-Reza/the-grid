@@ -286,7 +286,7 @@ export default function Bans() {
             <Markdown>{withMentions(ban.reason)}</Markdown>
             {ban.evidence && (
               /^https?:\/\//.test(ban.evidence)
-                ? <p><a href={ban.evidence} target="_blank" rel="noreferrer">See the evidence</a></p>
+                ? <p><a className="button" href={ban.evidence} target="_blank" rel="noreferrer">See the evidence</a></p>
                 : <p>Evidence: {ban.evidence}</p>
             )}
             <div className="flex flex-wrap items-center gap-4">
@@ -299,7 +299,7 @@ export default function Bans() {
               ) : (
                 <button type="button" disabled={sending || adding} onClick={() => setAsking(ban.id)}>Lift the ban</button>
               ))}
-              {!studentId && <Link to={`/manage/bans?student_id=${ban.student.id}`}>All their bans</Link>}
+              {!studentId && <Link className="button" to={`/manage/bans?student_id=${ban.student.id}`}>All their bans</Link>}
             </div>
           </article>
         )

@@ -57,7 +57,7 @@ export default function Seminars() {
           <div className={grid}>
             {data.items.map((s) => (
               <article key={s.id} className={card}>
-                {s.cover_photo && <img src={s.cover_photo} alt="" className="mb-4 aspect-video w-full rounded-md object-cover" />}
+                <img src={s.cover_photo || '/images/default-seminar.svg'} alt="" className="mb-4 aspect-video w-full rounded-md object-cover" />
                 <h2 className="mb-1"><Link to={`/seminars/${s.id}`}>{s.title}</Link></h2>
                 <p className={hint}>{formatTime(s.start_time)}</p>
                 <p className={hint}>Room {s.room}</p>

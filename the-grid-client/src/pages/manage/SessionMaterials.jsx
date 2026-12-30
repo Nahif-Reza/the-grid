@@ -149,7 +149,7 @@ export default function SessionMaterials() {
         <h1 className="mb-0">Materials of {session.name}</h1>
         {canAdd && !editing && <button type="button" className="primary" onClick={() => openForm(NEW)}>Add material</button>}
       </header>
-      <p><Link to={`/sessions/${id}`}>See {session.name}</Link></p>
+      <p><Link className="button" to={`/sessions/${id}`}>See {session.name}</Link></p>
 
       {editing && (
         <form key={editing.id} className="mb-8 grid gap-4" onSubmit={handleSubmit}>
@@ -231,7 +231,7 @@ export default function SessionMaterials() {
           <p className="text-sm text-muted">Added by {m.created_by.name}</p>
           <Markdown>{withMentions(m.description)}</Markdown>
           {m.kind !== 'CODE_SNIPPET' && /^https?:\/\//.test(m.content) ? (
-            <a href={m.content} target="_blank" rel="noreferrer">Open</a>
+            <a className="button" href={m.content} target="_blank" rel="noreferrer">Open</a>
           ) : (
             <pre className="mb-0">{m.content}</pre>
           )}

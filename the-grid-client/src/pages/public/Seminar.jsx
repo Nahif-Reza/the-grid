@@ -65,16 +65,16 @@ export default function Seminar() {
       </header>
       {canManage && (
         <nav className="mb-4 flex flex-wrap gap-4" aria-label="Manage this seminar">
-          <Link to={`/manage/seminars/${id}`}>Edit or publish</Link>
-          <Link to={`/manage/seminars/${id}/form`}>Questions</Link>
-          <Link to={`/manage/seminars/${id}/registrations`}>Registrations</Link>
-          <Link to={`/manage/announcements/new?item_type=SEMINAR&item_id=${id}`}>Email</Link>
+          <Link className="button" to={`/manage/seminars/${id}`}>Edit or publish</Link>
+          <Link className="button" to={`/manage/seminars/${id}/form`}>Questions</Link>
+          <Link className="button" to={`/manage/seminars/${id}/registrations`}>Registrations</Link>
+          <Link className="button" to={`/manage/announcements/new?item_type=SEMINAR&item_id=${id}`}>Email</Link>
         </nav>
       )}
       <div className="max-w-[680px]">
-        {registered === 'REGISTERED' && <p><strong>You are registered.</strong> <Link to="/me/registrations">My registrations</Link></p>}
+        {registered === 'REGISTERED' && <p><strong>You are registered.</strong> <Link className="button" to="/me/registrations">My registrations</Link></p>}
         {registered === 'PAUSED' && <p><strong>Your registration is paused because of a ban.</strong></p>}
-        {data.cover_photo && <img src={data.cover_photo} alt="" className="mb-4 max-h-80 w-full rounded-md object-cover" />}
+        <img src={data.cover_photo || '/images/default-seminar.svg'} alt="" className="mb-4 max-h-80 w-full rounded-md object-cover" />
         <dl className={facts}>
           <dt className={term}>Starts</dt>
           <dd>{formatTime(data.start_time)}</dd>
@@ -86,7 +86,7 @@ export default function Seminar() {
           <dd>{data.registration_count}</dd>
         </dl>
         <Markdown>{withMentions(data.description)}</Markdown>
-        <Link to="/seminars">All seminars</Link>
+        <Link className="button" to="/seminars">All seminars</Link>
       </div>
     </article>
   )

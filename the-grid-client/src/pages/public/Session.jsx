@@ -110,17 +110,17 @@ export default function Session() {
       </header>
       {isStaff && (
         <nav className="mb-4 flex flex-wrap gap-4" aria-label="Manage this session">
-          {canManage && <Link to={`/manage/sessions/${id}`}>Edit</Link>}
-          <Link to={`/manage/sessions/${id}/members`}>Members</Link>
-          {canManage && <Link to={`/manage/sessions/${id}/materials`}>Manage materials</Link>}
-          {canEmail && <Link to={`/manage/announcements/new?item_type=SESSION&item_id=${id}`}>Email</Link>}
+          {canManage && <Link className="button" to={`/manage/sessions/${id}`}>Edit</Link>}
+          <Link className="button" to={`/manage/sessions/${id}/members`}>Members</Link>
+          {canManage && <Link className="button" to={`/manage/sessions/${id}/materials`}>Manage materials</Link>}
+          {canEmail && <Link className="button" to={`/manage/announcements/new?item_type=SESSION&item_id=${id}`}>Email</Link>}
         </nav>
       )}
 
       <div className="max-w-[680px]">
         {enrollError && <p className="error" role="alert">{enrollError}</p>}
         <p role="status" className="font-bold empty:hidden">{enrollment && ENROLLMENT[enrollment.status]}</p>
-        {session.cover_photo && <img src={session.cover_photo} alt="" className="mb-4 max-h-80 w-full rounded-md object-cover" />}
+        <img src={session.cover_photo || '/images/default-session.svg'} alt="" className="mb-4 max-h-80 w-full rounded-md object-cover" />
         <dl className={facts}>
           <dt className={term}>Time</dt>
           <dd>{formatWeekly(session.day_of_week, session.time)}</dd>
@@ -146,7 +146,7 @@ export default function Session() {
                 <h3 className="mb-2">{m.title} <span className="status font-normal">{KINDS[m.kind]}</span></h3>
                 <Markdown>{withMentions(m.description)}</Markdown>
                 {m.kind !== 'CODE_SNIPPET' && /^https?:\/\//.test(m.content) ? (
-                  <a href={m.content} target="_blank" rel="noreferrer">Open</a>
+                  <a className="button" href={m.content} target="_blank" rel="noreferrer">Open</a>
                 ) : (
                   <pre className="mb-0">{m.content}</pre>
                 )}
@@ -154,7 +154,7 @@ export default function Session() {
             ))}
           </section>
         )}
-        <Link to="/sessions">All sessions</Link>
+        <Link className="button" to="/sessions">All sessions</Link>
       </div>
     </article>
   )

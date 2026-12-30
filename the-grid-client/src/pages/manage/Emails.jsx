@@ -67,7 +67,7 @@ export default function Emails() {
           )}
         </dl>
         <pre className="font-sans text-base wrap-anywhere whitespace-pre-wrap">{data.body}</pre>
-        <Link to="/manage/emails">All emails</Link>
+        <Link className="button" to="/manage/emails">All emails</Link>
       </div>
     )
   }

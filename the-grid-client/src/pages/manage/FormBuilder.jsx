@@ -164,9 +164,9 @@ export default function FormBuilder({ item }) {
       {unsaved ? (
         <p>Save the questions before you leave{canManage && ' or publish'}.</p>
       ) : canManage ? (
-        <Link to={`/manage/${item}/${id}`}>{published ? 'Edit' : 'Edit or publish'} {event.title}</Link>
+        <Link className="button" to={`/manage/${item}/${id}`}>{published ? 'Edit' : 'Edit or publish'} {event.title}</Link>
       ) : (
-        <p>{!published && 'The Manager or an Advisor publishes it. '}<Link to={`/${item}/${id}`}>See {event.title}</Link></p>
+        <p>{!published && 'The Manager or an Advisor publishes it. '}<Link className="button" to={`/${item}/${id}`}>See {event.title}</Link></p>
       )}
     </div>
   )
