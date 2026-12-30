@@ -5,7 +5,7 @@ from fastapi import HTTPException, status
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.config import settings
+from app.config import BANGLADESH, settings
 from app.core import codeforces, gemini
 from app.models import AIRequest, StudentProfile, User
 from app.models.enums import AIRequestType
@@ -17,7 +17,6 @@ logger = logging.getLogger(__name__)
 
 DAILY_LIMIT = 2
 SOLVES = 50
-_BANGLADESH = timezone(timedelta(hours=6))  # the limit resets at local midnight
 
 _SYSTEM_INSTRUCTION = (
     "You are a competitive programming coach for university students. "
@@ -38,7 +37,7 @@ _TASK = {
 
 
 def get_quota(db: Session, student: User) -> AIQuotaOut:
-    midnight = datetime.combine(datetime.now(_BANGLADESH).date(), time.min, _BANGLADESH)
+    midnight = datetime.combine(datetime.now(BANGLADESH).date(), time.min, BANGLADESH)
     used = db.scalar(select(func.count()).select_from(AIRequest).where(
         AIRequest.student_id == student.id, AIRequest.requested_at >= midnight.astimezone(timezone.utc),
     ))

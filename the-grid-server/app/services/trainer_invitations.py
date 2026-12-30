@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 
 from fastapi import HTTPException, status
-from sqlalchemy import func, select
+from sqlalchemy import func, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload
 
@@ -106,6 +106,19 @@ def list_my_invitations(db: Session, user: User) -> list[TrainerInvitation]:
         .options(selectinload(TrainerInvitation.invited_by_user))
         .order_by(TrainerInvitation.invited_at.desc(), TrainerInvitation.id.desc())
     ).all()
+
+
+def expire_invitations(db: Session) -> None:
+    """Job."""
+    db.execute(
+        update(TrainerInvitation)
+        .where(
+            TrainerInvitation.status == TrainerInvitationStatus.PENDING,
+            TrainerInvitation.expires_at <= datetime.now(timezone.utc),
+        )
+        .values(status=TrainerInvitationStatus.EXPIRED)
+    )
+    db.commit()
 
 
 def respond(db: Session, invitation_id: int, accept: bool, user: User) -> TrainerInvitation:

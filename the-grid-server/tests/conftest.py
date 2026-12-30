@@ -18,6 +18,8 @@ os.environ.update({
     "SSLCOMMERZ_STORE_ID": "",
     "SSLCOMMERZ_STORE_PASSWORD": "",
     "SSLCOMMERZ_SANDBOX": "true",
+    "CODEFORCES_API_KEY": "",
+    "CODEFORCES_API_SECRET": "",
     "GEMINI_API_KEY": "",
     "GEMINI_MODEL": "gemini-helium",
     "GMAIL_ADDRESS": "",

@@ -78,6 +78,13 @@ def create_scope(db: Session, body: ScopeCreate, by: User) -> Scope:
     return scope
 
 
+def remove_expired_scopes(db: Session) -> None:
+    """Job."""
+    now = datetime.now(timezone.utc)
+    db.execute(update(Scope).where(Scope.removed_at.is_(None), Scope.expires_at <= now).values(removed_at=now))
+    db.commit()
+
+
 def list_scopes(db: Session, filters: ScopeFilter) -> Page[ScopeOut]:
     stmt = select(Scope)
     if filters.user_id:

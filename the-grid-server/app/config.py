@@ -1,4 +1,9 @@
+from datetime import timedelta, timezone
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+BANGLADESH = timezone(timedelta(hours=6))
 
 
 class Settings(BaseSettings):
@@ -20,6 +25,9 @@ class Settings(BaseSettings):
     sslcommerz_store_id: str = ""
     sslcommerz_store_password: str = ""
     sslcommerz_sandbox: bool = True
+
+    codeforces_api_key: str = ""  # only for the standings of gym and group contests
+    codeforces_api_secret: str = ""
 
     gemini_api_key: str = ""
     gemini_model: str = "gemini-helium"

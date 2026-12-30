@@ -55,29 +55,34 @@ def _may_post(db: Session, body: AnnouncementCreate, user: User) -> bool:
 
 # Emails
 
+def item_recipients(db: Session, item_type: EmailItemType, item) -> list[tuple[int, str]]:
+    """The (id, email) of everyone registered for the item and, if it is a paid contest, paid."""
+    if item_type == EmailItemType.SESSION:
+        student_ids = select(SessionEnrollment.student_id).where(
+            SessionEnrollment.session_id == item.id,
+            SessionEnrollment.status.in_(MEMBER_STATUSES | {SessionEnrollmentStatus.PENDING}),
+        )
+    else:
+        student_ids = select(Registration.student_id).where(
+            Registration.item_type == RegistrationFormItemType[item_type.value],
+            Registration.item_id == item.id,
+            Registration.status == RegistrationStatus.REGISTERED,
+        )
+        if item_type == EmailItemType.CONTEST and item.fee_type == ContestFeeType.PAID:
+            # The email may hold the contest password.
+            student_ids = student_ids.where(Registration.payment_status == RegistrationPaymentStatus.PAID)
+    stmt = select(User.id, User.email).where(User.id.in_(student_ids)).order_by(User.id)
+    return [tuple(row) for row in db.execute(stmt)]
+
+
 def _get_recipients(db: Session, body: AnnouncementCreate) -> list[tuple[int, str]]:
     """The (id, email) of everyone this email announcement goes to."""
-    stmt = select(User.id, User.email).order_by(User.id)
-    if body.kind == AnnouncementKind.ITEM_EMAIL:
-        item = db.get(_ITEM_MODEL[body.item_type], body.item_id)
-        if item is None:
-            raise HTTPException(status.HTTP_404_NOT_FOUND, f"{body.item_type.value.capitalize()} not found")
-        if body.item_type == EmailItemType.SESSION:
-            student_ids = select(SessionEnrollment.student_id).where(
-                SessionEnrollment.session_id == item.id,
-                SessionEnrollment.status.in_(MEMBER_STATUSES | {SessionEnrollmentStatus.PENDING}),
-            )
-        else:
-            student_ids = select(Registration.student_id).where(
-                Registration.item_type == RegistrationFormItemType[body.item_type.value],
-                Registration.item_id == item.id,
-                Registration.status == RegistrationStatus.REGISTERED,
-            )
-            if body.item_type == EmailItemType.CONTEST and item.fee_type == ContestFeeType.PAID:
-                # The email may hold the contest password.
-                student_ids = student_ids.where(Registration.payment_status == RegistrationPaymentStatus.PAID)
-        stmt = stmt.where(User.id.in_(student_ids))
-    return [tuple(row) for row in db.execute(stmt)]
+    if body.kind == AnnouncementKind.GLOBAL_EMAIL:
+        return [tuple(row) for row in db.execute(select(User.id, User.email).order_by(User.id))]
+    item = db.get(_ITEM_MODEL[body.item_type], body.item_id)
+    if item is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, f"{body.item_type.value.capitalize()} not found")
+    return item_recipients(db, body.item_type, item)
 
 
 def _check_mailer() -> None:
@@ -92,39 +97,42 @@ def _check_mailer() -> None:
         raise HTTPException(status.HTTP_502_BAD_GATEWAY, "Couldn't connect to Gmail. Nothing was sent.")
 
 
-def _send_emails(announcement_id: int, recipients: list[tuple[int, str]]) -> None:
+def send_emails(db: Session, recipients: list[tuple[int, str]], subject: str, body: str, **log_fields) -> None:
+    """Send one email to each (user id, email) and log it. `log_fields` are the other SentEmail columns."""
+    sent = 0
+    try:
+        with mailer.connect() as smtp:
+            for user_id, email in recipients:
+                try:
+                    mailer.send(smtp, email, subject, body)
+                except smtplib.SMTPServerDisconnected:
+                    raise
+                except (smtplib.SMTPException, ValueError) as e:  # only this recipient failed
+                    logger.error("%r: email to user %s failed: %s", subject, user_id, e)
+                    continue
+                sent += 1
+                db.add(SentEmail(
+                    recipient_id=user_id, recipient_email=email, subject=subject, body=body, **log_fields,
+                ))
+                db.commit()  # one by one, so the log is right even if the next email fails
+    except (smtplib.SMTPException, OSError) as e:
+        logger.error("%r: lost the Gmail connection: %s", subject, e)
+    logger.info("%r: sent %s of %s emails", subject, sent, len(recipients))
+
+
+def _send_announcement(announcement_id: int, recipients: list[tuple[int, str]]) -> None:
     """Runs after the response, so it needs its own database session."""
     # shortcut: a server restart loses the emails not sent yet, move to a job queue if that happens in practice
     with SessionLocal() as db:
         announcement = db.get(Announcement, announcement_id)
-        body = plain_mentions(announcement.description)
-        sent = 0
-        try:
-            with mailer.connect() as smtp:
-                for user_id, email in recipients:
-                    try:
-                        mailer.send(smtp, email, announcement.title, body)
-                    except smtplib.SMTPServerDisconnected:
-                        raise
-                    except (smtplib.SMTPException, ValueError) as e:  # only this recipient failed
-                        logger.error("Announcement %s: email to user %s failed: %s", announcement_id, user_id, e)
-                        continue
-                    sent += 1
-                    db.add(SentEmail(
-                        email_type=EmailType.MANUAL,
-                        announcement_id=announcement.id,
-                        item_type=announcement.item_type,
-                        item_id=announcement.item_id,
-                        recipient_id=user_id,
-                        recipient_email=email,
-                        sent_by=announcement.created_by,
-                        subject=announcement.title,
-                        body=body,
-                    ))
-                    db.commit()  # one by one, so the log is right even if the next email fails
-        except (smtplib.SMTPException, OSError) as e:
-            logger.error("Announcement %s: lost the Gmail connection: %s", announcement_id, e)
-        logger.info("Announcement %s: sent %s of %s emails", announcement_id, sent, len(recipients))
+        send_emails(
+            db, recipients, announcement.title, plain_mentions(announcement.description),
+            email_type=EmailType.MANUAL,
+            announcement_id=announcement.id,
+            item_type=announcement.item_type,
+            item_id=announcement.item_id,
+            sent_by=announcement.created_by,
+        )
 
 
 def list_emails(db: Session, filters: EmailFilter) -> Page[SentEmailOut]:
@@ -204,5 +212,5 @@ def create_announcement(
     db.commit()
     db.refresh(announcement)
     if is_email:
-        background_tasks.add_task(_send_emails, announcement.id, recipients)
+        background_tasks.add_task(_send_announcement, announcement.id, recipients)
     return announcement

@@ -87,7 +87,6 @@ def _resume_participation(db: Session, student_id: int) -> None:
 
 
 def _end_expired_ban(db: Session, student_id: int) -> None:
-    """The daily job does this for everyone, but a new ban can't wait for it."""
     ban = db.scalar(
         select(Ban)
         .where(Ban.student_id == student_id, Ban.status == BanStatus.ACTIVE, Ban.end_date < date.today())
@@ -96,7 +95,18 @@ def _end_expired_ban(db: Session, student_id: int) -> None:
     if ban:
         ban.status = BanStatus.ENDED
         _resume_participation(db, student_id)
+        _notify(db, student_id, NotificationType.UNBAN, "Your ban is over")
         db.flush()  # before the new ban is inserted: the unique index allows one ACTIVE ban
+
+
+def end_expired_bans(db: Session) -> None:
+    """Job."""
+    student_ids = db.scalars(select(Ban.student_id).where(
+        Ban.status == BanStatus.ACTIVE, Ban.end_date < date.today(),
+    )).all()
+    for student_id in student_ids:
+        _end_expired_ban(db, student_id)
+        db.commit()
 
 
 # Endpoints
