@@ -38,6 +38,9 @@ export default function Seminar() {
   const registered = data.my_registration?.status === 'CANCELLED' ? null : data.my_registration?.status
   const isStudent = me?.roles.some((r) => r.role === 'STUDENT')
   const registerPath = `/seminars/${id}/register`
+  const canManage =
+    me?.roles.some((r) => r.role === 'MANAGER' || r.role === 'ADVISOR') ||
+    me?.active_scopes.some((s) => s.role === 'EXECUTIVE' && s.target_type === 'SEMINAR' && s.target_id === data.id)
   let blocked = ''
   if (new Date(data.start_time) <= now) blocked = 'Registration closed when the seminar started'
   else if (me?.is_banned) blocked = "You can't register while you are banned"
@@ -60,6 +63,13 @@ export default function Seminar() {
           </div>
         )}
       </header>
+      {canManage && (
+        <nav className="mb-4 flex flex-wrap gap-4" aria-label="Manage this seminar">
+          <Link to={`/manage/seminars/${id}`}>Edit or publish</Link>
+          <Link to={`/manage/seminars/${id}/form`}>Questions</Link>
+          <Link to={`/manage/seminars/${id}/registrations`}>Registrations</Link>
+        </nav>
+      )}
       <div className="max-w-[680px]">
         {registered === 'REGISTERED' && <p><strong>You are registered.</strong> <Link to="/me/registrations">My registrations</Link></p>}
         {registered === 'PAUSED' && <p><strong>Your registration is paused because of a ban.</strong></p>}

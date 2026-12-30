@@ -74,6 +74,9 @@ export default function Session() {
   if (!data) return <p>Loading...</p>
 
   const { session, enrollment, materials } = data
+  const canManage =
+    me?.roles.some((r) => r.role === 'MANAGER' || r.role === 'ADVISOR') ||
+    me?.active_scopes.some((s) => s.target_type === 'SESSION' && s.target_id === session.id)
   let blocked = ''
   if (session.status === 'CLOSED') blocked = 'This session is closed'
   else if (me?.is_banned) blocked = "You can't enroll while you are banned"
@@ -102,6 +105,13 @@ export default function Session() {
           </div>
         )}
       </header>
+      {isStaff && (
+        <nav className="mb-4 flex flex-wrap gap-4" aria-label="Manage this session">
+          {canManage && <Link to={`/manage/sessions/${id}`}>Edit</Link>}
+          <Link to={`/manage/sessions/${id}/members`}>Members</Link>
+          {canManage && <Link to={`/manage/sessions/${id}/materials`}>Manage materials</Link>}
+        </nav>
+      )}
 
       <div className="max-w-[680px]">
         {enrollError && <p className="error" role="alert">{enrollError}</p>}

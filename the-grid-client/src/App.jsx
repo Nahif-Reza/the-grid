@@ -9,6 +9,14 @@ import MyProfile from './pages/account/MyProfile'
 import MyRegistrations from './pages/account/MyRegistrations'
 import Notifications from './pages/account/Notifications'
 import PaymentResult from './pages/account/PaymentResult'
+import ContestForm from './pages/manage/ContestForm'
+import EventRegistrations from './pages/manage/EventRegistrations'
+import FormBuilder from './pages/manage/FormBuilder'
+import Manage from './pages/manage/Manage'
+import SeminarForm from './pages/manage/SeminarForm'
+import SessionForm from './pages/manage/SessionForm'
+import SessionMaterials from './pages/manage/SessionMaterials'
+import SessionMembers from './pages/manage/SessionMembers'
 import Announcement from './pages/public/Announcement'
 import Announcements from './pages/public/Announcements'
 import Contest from './pages/public/Contest'
@@ -61,6 +69,20 @@ export default function App() {
         <Route path="/me/trainer-invitations" element={<MyInvitations />} />
         <Route path="/me/bans" element={<MyBans />} />
         <Route path="/me/ai" element={<AiCoach />} />
+
+        <Route path="/manage" element={<Manage />} />
+        <Route path="/manage/contests/new" element={<ContestForm />} />
+        <Route path="/manage/contests/:id" element={<ContestForm />} />
+        <Route path="/manage/seminars/new" element={<SeminarForm />} />
+        <Route path="/manage/seminars/:id" element={<SeminarForm />} />
+        <Route path="/manage/sessions/new" element={<SessionForm />} />
+        <Route path="/manage/sessions/:id" element={<SessionForm />} />
+        <Route path="/manage/contests/:id/form" element={<FormBuilder item="contests" />} />
+        <Route path="/manage/contests/:id/registrations" element={<EventRegistrations item="contests" />} />
+        <Route path="/manage/seminars/:id/form" element={<FormBuilder item="seminars" />} />
+        <Route path="/manage/seminars/:id/registrations" element={<EventRegistrations item="seminars" />} />
+        <Route path="/manage/sessions/:id/members" element={<SessionMembers />} />
+        <Route path="/manage/sessions/:id/materials" element={<SessionMaterials />} />
 
         <Route path="*" element={<NotFound />} />
       </Route>

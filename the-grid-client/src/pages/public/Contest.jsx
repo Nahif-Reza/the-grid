@@ -60,6 +60,12 @@ export default function Contest() {
   const registered = data.my_registration?.status === 'CANCELLED' ? null : data.my_registration?.status
   const isStudent = me?.roles.some((r) => r.role === 'STUDENT')
   const registerPath = `/contests/${id}/register`
+  const canManage =
+    me?.roles.some((r) => r.role === 'MANAGER' || r.role === 'ADVISOR') ||
+    me?.active_scopes.some((s) => s.role === 'EXECUTIVE' && s.target_type === 'CONTEST' && s.target_id === data.id)
+  const trainsIt =
+    Boolean(data.session_id) &&
+    me?.active_scopes.some((s) => s.role === 'TRAINER' && s.target_type === 'SESSION' && s.target_id === data.session_id)
   let blocked = ''
   if (new Date(data.registration_deadline) <= now) blocked = `Registration closed on ${formatTime(data.registration_deadline)}`
   else if (me?.is_banned) blocked = "You can't register while you are banned"
@@ -97,6 +103,13 @@ export default function Contest() {
           </div>
         )}
       </header>
+      {(canManage || trainsIt) && (
+        <nav className="mb-4 flex flex-wrap gap-4" aria-label="Manage this contest">
+          {canManage && <Link to={`/manage/contests/${id}`}>{data.is_published === false ? 'Edit or publish' : 'Edit'}</Link>}
+          {internal && <Link to={`/manage/contests/${id}/form`}>Questions</Link>}
+          {internal && canManage && <Link to={`/manage/contests/${id}/registrations`}>Registrations</Link>}
+        </nav>
+      )}
       <div className="max-w-[680px]">
         {registered === 'REGISTERED' && (
           <p>

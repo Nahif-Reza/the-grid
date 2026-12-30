@@ -95,6 +95,7 @@ class RegistrationAnswerOut(BaseModel):
 
     field_id: int
     label: str = Field(validation_alias=AliasPath("field", "label"))
+    field_type: FormFieldType = Field(validation_alias=AliasPath("field", "field_type"))
     value: str | None
 
 

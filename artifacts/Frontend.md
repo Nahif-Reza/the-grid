@@ -242,11 +242,11 @@ When one page repeats a long list of classes, put it in a `const` at the top of 
 
 | # | Page | Route | Who | Shows and does | Endpoints |
 |---|---|---|---|---|---|
-| 27 | `Manage` | `/manage` | Anyone with a panel | Links to the pages this user may open, and the items they are scoped to | `GET /me` |
-| 28 | `ContestForm` | `/manage/contests/new`, `/manage/contests/:id` | M/A, scoped; Trainers for their own session's contests | Create or edit a contest, publish it, extend the payment deadline | `POST /contests`, `GET /contests/{id}`, `PATCH /contests/{id}`, `POST /contests/{id}/publish`, `POST /contests/{id}/payment-deadline`, `POST /uploads` |
-| 29 | `SeminarForm` | `/manage/seminars/new`, `/manage/seminars/:id` | M/A, scoped | Create, edit or publish a seminar | `POST /seminars`, `GET /seminars/{id}`, `PATCH /seminars/{id}`, `POST /seminars/{id}/publish`, `POST /uploads` |
+| 27 | `Manage` | `/manage` | Anyone with a panel | Links to the pages this user may open, and the items they are scoped to | `GET /me`, `GET /{item}/{id}` for each name |
+| 28 | `ContestForm` | `/manage/contests/new`, `/manage/contests/:id` | M/A, scoped; Trainers for their own session's contests | Create or edit a contest, publish it, extend the payment deadline | `POST /contests`, `GET /sessions`, `GET /contests/{id}`, `PATCH /contests/{id}`, `POST /contests/{id}/publish`, `POST /contests/{id}/payment-deadline`, `POST /uploads` |
+| 29 | `SeminarForm` | `/manage/seminars/new`, `/manage/seminars/:id` | M/A, scoped | Create, edit or publish a seminar | `POST /seminars`, `GET /seminars/{id}`, `GET /seminars/{id}/form`, `PATCH /seminars/{id}`, `POST /seminars/{id}/publish`, `POST /uploads` |
 | 30 | `FormBuilder` | `/manage/contests/:id/form`, `/manage/seminars/:id/form` | M/A, scoped; Trainers for their own session's contests | The questions of the registration form. Read-only once published | `GET /{item}/{id}/form`, `PUT /{item}/{id}/form` |
-| 31 | `EventRegistrations` | `/manage/contests/:id/registrations`, `/manage/seminars/:id/registrations` | M/A, scoped | Search by Student ID, read answers, mark as paid, undo a payment | `GET /{item}/{id}/registrations`, `POST /registrations/{id}/payments/offline`, `POST /payments/{id}/undo` |
+| 31 | `EventRegistrations` | `/manage/contests/:id/registrations`, `/manage/seminars/:id/registrations` | M/A, scoped | Search by Student ID, read answers, mark as paid, undo a payment | `GET /{item}/{id}`, `GET /{item}/{id}/registrations`, `POST /registrations/{id}/payments/offline`, `POST /payments/{id}/undo` |
 | 32 | `SessionForm` | `/manage/sessions/new`, `/manage/sessions/:id` | M/A, scoped | Create, edit or force-end a session | `POST /sessions`, `GET /sessions/{id}`, `PATCH /sessions/{id}`, `POST /sessions/{id}/close`, `POST /uploads` |
 | 33 | `SessionMembers` | `/manage/sessions/:id/members` | M/A, scoped, external Trainers | Members, and approve or reject | `GET /sessions/{id}/enrollments`, `POST /enrollments/{id}/decide` |
 | 34 | `SessionMaterials` | `/manage/sessions/:id/materials` | M/A, scoped | Add, edit or delete materials | `GET /sessions/{id}/materials`, `POST /sessions/{id}/materials`, `PATCH /materials/{id}`, `DELETE /materials/{id}`, `POST /uploads` |
@@ -259,6 +259,8 @@ When one page repeats a long list of classes, put it in a `const` at the top of 
 | 41 | `Bans` | `/manage/bans` | M/A | Ban a Student, lift a ban, full history | `GET /bans`, `POST /bans`, `POST /bans/{id}/lift`, `GET /users`, `POST /uploads` |
 | 42 | `ClubPages` | `/manage/club` | M/A | Edit the Hall of Fame, the history entries and the club details | `GET /hall-of-fame`, `POST /hall-of-fame`, `PATCH /hall-of-fame/{id}`, `GET /history`, `POST /history-entries`, `PATCH /history-entries/{id}`, `PUT /club-info`, `GET /contests`, `POST /uploads` |
 | 43 | `AuditLog` | `/manage/audit-log` | M/A | Every change, with filters | `GET /audit-logs` |
+
+The Contest, Seminar and Session pages (7, 9 and 11) show staff the links to that item's manage pages.
 
 Every page where a description is written also uses `GET /mentions/search`.
 

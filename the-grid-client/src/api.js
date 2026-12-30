@@ -52,12 +52,19 @@ async function send(method, path, body, token) {
 function refresh(oldToken) {
   return navigator.locks.request('refresh-token', async () => {
     if (localStorage.getItem('access_token') !== oldToken) return // someone else just did it
-    const response = await send('POST', '/auth/refresh', {
-      refresh_token: localStorage.getItem('refresh_token'),
-    })
-    if (response.ok) saveTokens(await response.json())
-    else if (response.status < 500) clearTokens()
-    else throw await toError(response)
+    const refresh_token = localStorage.getItem('refresh_token')
+    const response = await send('POST', '/auth/refresh', { refresh_token })
+    if (response.ok) {
+      const tokens = await response.json()
+      // Not if the user signed out while waiting
+      if (localStorage.getItem('refresh_token') === refresh_token) saveTokens(tokens)
+      return
+    }
+    if (response.status >= 500) throw await toError(response)
+    // Another tab's new tokens can take a moment to appear in this tab. If they do, that tab
+    // used the refresh token first, and the user is still signed in.
+    await new Promise((resolve) => setTimeout(resolve, 500))
+    if (localStorage.getItem('access_token') === oldToken) clearTokens()
   })
 }
 

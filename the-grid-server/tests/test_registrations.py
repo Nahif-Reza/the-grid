@@ -204,8 +204,8 @@ def test_registrations(api, ids, new_session):
     assert (
         z["total"] == 2
         and z["items"][0]["student_id"] == "221s1"
-        and [(a["label"], a["value"]) for a in z["items"][0]["answers"]]
-        == [("Size", "S"), ("Agree", "true"), ("Note", "hi")]
+        and [(a["label"], a["field_type"], a["value"]) for a in z["items"][0]["answers"]]
+        == [("Size", "SELECTION", "S"), ("Agree", "CHECKBOX", "true"), ("Note", "TEXT_BOX", "hi")]
         and z["items"][0]["payments"] == []
     )
 
